@@ -49,414 +49,375 @@ $result = mysqli_query($conn, $sql);
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            font-family: 'Segoe UI';
         }
 
         body {
-            font-family: 'Segoe UI', sans-serif;
+            display: flex;
             background: #eef2f7;
+            font-family: 'Segoe UI';
+            margin: 0;
+        }
+
+        .sidebar {
+
+            width: 260px;
+            background: #dce8f6;
             padding: 30px;
+            min-height: 100vh;
+
         }
 
-        .container {
-            width: 95%;
-            margin: auto;
-        }
+        .logo {
 
-        /*TOP BAR*/
-        .top-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 20px;
+            font-size: 30px;
+            font-weight: bold;
             margin-bottom: 30px;
+            text-align: center;
+
         }
 
-        .top-bar h2 {
-            font-size: 34px;
-            font-weight: 700;
-            color: #2c3e50;
-            white-space: nowrap;
-            flex-shrink: 0;
+        .sidebar a {
+
+            display: block;
+            padding: 18px;
+            margin-bottom: 15px;
+            background: white;
+            border-radius: 18px;
+            text-decoration: none;
+            color: #333;
+            text-align: center;
+            font-weight: bold;
+            transition: .3s;
+
         }
 
-        .top-bar>div:last-child {
-            display: flex;
-            gap: 12px;
-            flex-shrink: 0;
+        .sidebar a:hover {
+
+            background: #17a2b8;
+            color: white;
+
         }
 
-        /*SEARCH BOX*/
-        .search-box {
-            display: flex;
-            align-items: center;
-            gap: 10px;
+        .main {
+
             flex: 1;
-            justify-content: center;
+            padding: 30px;
+
         }
 
-        .search-box input {
-            width: 300px;
-            padding: 12px 16px;
-            border: none;
-            border-radius: 12px;
-            background: #fff;
-            font-size: 14px;
-            outline: none;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, .08);
-            transition: .3s;
+        .top-box {
+
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, .1);
+
         }
 
-        .search-box input:focus {
-            box-shadow: 0 8px 20px rgba(23, 162, 184, .25);
-            transform: translateY(-2px);
-        }
+        .search-group {
 
-        .search-box button,
-        .btn-refresh {
-            padding: 12px 18px;
-            border: none;
-            border-radius: 12px;
-            font-weight: 600;
-            font-size: 14px;
-            cursor: pointer;
-            white-space: nowrap;
-        }
-
-        .search-box button {
-            background: linear-gradient(135deg, #17a2b8, #138496);
-            color: #fff;
-        }
-
-        .search-box button:hover {
-            transform: translateY(-2px);
-        }
-
-        .btn-refresh {
-            background: #6c757d;
-            color: #fff;
-            text-decoration: none;
-        }
-
-        .btn-refresh:hover {
-            background: #545b62;
-        }
-
-        /*BUTTON*/
-        .btn {
-            padding: 12px 22px;
-            color: #fff;
-            text-decoration: none;
-            border-radius: 12px;
-            font-weight: 600;
-            transition: .3s;
-            white-space: nowrap;
-            display: inline-flex;
+            display: flex;
+            gap: 15px;
             align-items: center;
-            justify-content: center;
+
         }
 
-        .btn:hover {
-            transform: translateY(-2px);
+        .search-group input {
+
+            padding: 14px;
+            width: 300px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+
+        }
+
+        .btn {
+
+            padding: 14px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+
+        }
+
+        .btn-search {
+
+            background: #17a2b8;
+            border: none;
+
         }
 
         .btn-add {
-            background: linear-gradient(135deg, #28a745, #20c997);
+
+            background: #28a745;
+
         }
 
         .btn-back {
-            background: linear-gradient(135deg, #6c757d, #5a6268);
+
+            background: #6c757d;
+
         }
 
-        .btn-edit {
-            display: inline-block;
-            background: #ffc107;
-            color: #222;
-            padding: 9px 14px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: .3s;
+        .table-box {
+
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, .1);
+
         }
 
-        .btn-edit:hover {
-            background: #ffca2c;
+        table {
+
+            width: 100%;
+            border-collapse: collapse;
+
         }
 
-        .btn-delete {
-            display: inline-block;
-            background: #dc3545;
+        th {
+
+            background: #17a2b8;
             color: white;
-            padding: 9px 14px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: .3s;
+            padding: 18px;
+
         }
 
-        .btn-delete:hover {
-            background: #bb2d3b;
+        td {
+
+            padding: 18px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+
+        }
+
+        img {
+
+            width: 140px;
+            height: 90px;
+            object-fit: cover;
+            border-radius: 10px;
+
         }
 
         .btn-view {
-            display: inline-block;
-            background: linear-gradient(135deg, #17a2b8, #0d6efd);
-            color: #fff;
-            padding: 9px 14px;
-            border-radius: 8px;
+
+            padding: 10px 15px;
+            background: #0d6efd;
+            border-radius: 10px;
             text-decoration: none;
-            font-weight: 600;
-            transition: .3s;
-        }
+            color: white;
 
-        .btn-view:hover {
-            transform: translateY(-2px);
-        }
-
-        /*TABLE*/
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            table-layout: fixed;
-            background: #fff;
-            border-radius: 18px;
-            overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
-        }
-
-        table th {
-            background: linear-gradient(135deg, #17a2b8, #138496);
-            color: #fff;
-            padding: 18px;
-            text-align: center;
-            font-size: 15px;
-            border-right: 1px solid rgba(255, 255, 255, .25);
-        }
-
-        table th:last-child {
-            border-right: none;
-        }
-
-        table td {
-            padding: 18px;
-            text-align: center;
-            vertical-align: middle;
-            border-bottom: 1px solid #edf1f5;
-            border-right: 1px solid #edf1f5;
-        }
-
-        table td:last-child {
-            border-right: none;
-        }
-
-        table tr:hover {
-            background: #f4fcfd;
-        }
-
-        table img {
-            width: 170px;
-            height: 110px;
-            object-fit: cover;
-            border-radius: 12px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, .15);
-        }
-
-        /*STATUS*/
-        .status {
-            display: inline-block;
-            min-width: 120px;
-            padding: 10px 18px;
-            background: #28a745;
-            color: #fff;
-            border-radius: 30px;
-            font-size: 13px;
-            font-weight: 600;
-            white-space: nowrap;
-            box-shadow: 0 4px 10px rgba(40, 167, 69, .25);
-        }
-
-        /*COLUMN WIDTH*/
-        th:nth-child(1),
-        td:nth-child(1) {
-            width: 70px;
-        }
-
-        th:nth-child(2),
-        td:nth-child(2) {
-            width: 180px;
-        }
-
-        th:nth-child(3),
-        td:nth-child(3) {
-            width: 260px;
-        }
-
-        th:nth-child(4),
-        td:nth-child(4) {
-            width: 170px;
-        }
-
-        th:nth-child(5),
-        td:nth-child(5) {
-            width: 150px;
-        }
-
-        th:nth-child(6),
-        td:nth-child(6) {
-            width: 150px;
-        }
-
-        th:nth-child(7),
-        td:nth-child(7) {
-            width: 140px;
-        }
-
-        th:nth-child(8),
-        td:nth-child(8) {
-            width: 260px;
-        }
-
-        td:last-child {
-            white-space: nowrap;
-        }
-
-        td:last-child a {
-            margin: 2px;
-        }
-
-        /*GOOGLE TRANSLATE*/
-        .goog-te-banner-frame.skiptranslate {
-            display: none !important;
-        }
-
-        .skiptranslate {
-            display: none !important;
-        }
-
-        body {
-            top: 0 !important;
         }
     </style>
-</head>
+
 
 <body>
-    <div class="container">
-        <div class="top-bar">
-            <h2>🎡 Khu vui chơi của tôi</h2>
-            <form method="GET" class="search-box">
-                <input
-                    type="text"
-                    name="keyword"
-                    placeholder="Tìm khu vui chơi..."
-                    value="<?= htmlspecialchars($keyword) ?>">
-                <button type="submit">
-                    Tìm kiếm
-                </button>
 
-                <a
-                    href="my_attraction.php"
-                    class="btn btn-back">
-                    Làm mới
-                </a>
-            </form>
+    <div class="sidebar">
 
-            <div>
-                <a
-                    href="add.php"
-                    class="btn"
-                    style="background:#28a745;">
-                    + Thêm khu vui chơi
-                </a>
-
-                <a
-                    href="../index.php"
-                    class="btn btn-back">
-                    ← Quản lý doanh nghiệp
-                </a>
-            </div>
+        <div class="logo">
+            Hội viên
         </div>
 
-        <table>
-            <tr>
-                <th>ID</th>
-                <th>Ảnh</th>
-                <th>Tên khu vui chơi</th>
-                <th>Loại hình</th>
-                <th>Giá vé NL</th>
-                <th>Giá vé TE</th>
-                <th>Trạng thái</th>
-                <th>Thao tác</th>
-            </tr>
+        <a href="../index.php">
+            🏠 Trang chủ
+        </a>
 
-            <?php while ($row = mysqli_fetch_assoc($result)) { ?>
+        <?php
+        $first = mysqli_fetch_assoc(
+            mysqli_query(
+                $conn,
+                "SELECT attraction_id
+            FROM attractions
+            WHERE user_id='$user_id'
+            LIMIT 1"
+            )
+        );
+
+        $first_id = $first['attraction_id'] ?? 0;
+        ?>
+
+        <a href="edit.php?id=<?= $first_id ?>">
+            📝 Cập nhập thông tin
+        </a>
+
+        <a href="view.php?id=<?= $first_id ?>">
+            🎡 Thông tin sản phẩm
+        </a>
+
+        <a href="/tourism_association/login/logout.php">
+            🚪 Đăng xuất
+        </a>
+
+    </div>
+
+    <div class="main">
+
+        <div class="top-box">
+
+            <form method="GET">
+
+                <div class="search-group">
+
+                    <input
+                        type="text"
+                        name="keyword"
+                        placeholder="Tìm khu vui chơi..."
+                        value="<?= htmlspecialchars($keyword) ?>">
+
+                    <button
+                        class="btn btn-search"
+                        type="submit">
+
+                        Tìm kiếm
+
+                    </button>
+
+                    <a
+                        href="add.php"
+                        class="btn btn-add">
+
+                        + Thêm
+
+                    </a>
+
+                    <a
+                        href="edit.php?id=<?= mysqli_fetch_assoc(mysqli_query($conn, "SELECT attraction_id FROM attractions WHERE user_id='$user_id' LIMIT 1"))['attraction_id'] ?>"
+                        class="btn"
+                        style="background:#ffc107;color:black;">
+
+                        Sửa
+
+                    </a>
+
+                    <a
+                        href="delete.php?id=<?= mysqli_fetch_assoc(mysqli_query($conn, "SELECT attraction_id FROM attractions WHERE user_id='$user_id' LIMIT 1"))['attraction_id'] ?>"
+                        class="btn"
+                        style="background:#dc3545;">
+
+                        Xóa
+
+                    </a>
+
+                    <a
+                        href="my_attraction.php"
+                        class="btn btn-back">
+
+                        Làm mới
+
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+
+        <div class="table-box">
+
+            <table>
+
                 <tr>
 
-                    <td><?= $row['attraction_id'] ?></td>
+                    <th>ID</th>
+                    <th>Tên</th>
+                    <th>Ảnh</th>
+                    <th>Địa chỉ</th>
+                    <th>Giá</th>
+                    <th>Xem</th>
 
-                    <td>
-                        <?php
-                        if (!empty($row['image'])) {
-                            $image = "../../../" . $row['image'];
-                        } else {
-                            $image = "../../../assets/images/attractions/default.jpg";
-                        }
-                        ?>
-
-                        <img
-                            src="<?= $image ?>"
-                            width="120"
-                            height="80"
-                            style="object-fit:cover;border-radius:8px;">
-                    </td>
-
-                    <td>
-                        <a href="view.php?id=<?= $row['attraction_id'] ?>&from=my">
-                            <?= htmlspecialchars($row['attraction_name']) ?>
-                        </a>
-                    </td>
-
-                    <td>
-                        <?= htmlspecialchars($row['attraction_type']) ?>
-                    </td>
-
-                    <td>
-                        <?= number_format((float)$row['adult_ticket']) ?> VNĐ
-                    </td>
-
-                    <td>
-                        <?= number_format((float)$row['child_ticket']) ?> VNĐ
-                    </td>
-
-                    <td>
-                        <span class="status">
-                            <?= htmlspecialchars($row['status']) ?>
-                        </span>
-                    </td>
-
-                    <td>
-                        <a
-                            href="edit.php?id=<?= $row['attraction_id'] ?>"
-                            class="btn-edit">
-                            Sửa
-                        </a>
-
-                        <a
-                            href="delete.php?id=<?= $row['attraction_id'] ?>"
-                            class="btn-delete"
-                            onclick="return confirm('Bạn chắc chắn muốn xóa?')">
-                            Xóa
-                        </a>
-
-                        <a
-                            href="view.php?id=<?= $row['attraction_id'] ?>&from=my"
-                            class="btn-view">
-                            Xem chi tiết
-                        </a>
-                    </td>
                 </tr>
-            <?php } ?>
-        </table>
+
+
+                <?php while ($row = mysqli_fetch_assoc($result)) { ?>
+
+                    <tr>
+
+                        <td>
+
+                            <?= $row['attraction_id'] ?>
+
+                        </td>
+
+
+                        <td>
+
+                            <a
+                                href="view.php?id=<?= $row['attraction_id'] ?>">
+
+                                <?= htmlspecialchars($row['attraction_name']) ?>
+
+                            </a>
+
+                        </td>
+
+
+                        <td>
+
+                            <?php
+
+                            if (!empty($row['image'])) {
+
+                                $image = "../../../" . $row['image'];
+                            } else {
+
+                                $image = "../../../assets/images/attractions/default.jpg";
+                            }
+
+                            ?>
+
+                            <img
+                                src="<?= $image ?>">
+
+                        </td>
+
+
+                        <td>
+
+                            <?= htmlspecialchars($row['address']) ?>
+
+                        </td>
+
+
+                        <td>
+
+                            <?= number_format($row['adult_ticket']) ?>
+
+                            VNĐ
+
+                        </td>
+
+
+                        <td>
+
+                            <a
+                                class="btn-view"
+                                href="view.php?id=<?= $row['attraction_id'] ?>">
+
+                                Xem chi tiết
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                <?php } ?>
+
+            </table>
+
+        </div>
+
     </div>
+
     <?php include '../../../uploads/translate.php'; ?>
+
 </body>
+</head>
 
 </html>

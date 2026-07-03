@@ -1,6 +1,5 @@
 <?php
 session_start();
-
 require_once '../../../config/database.php';
 
 if (!isset($_SESSION['user_id'])) {
@@ -9,7 +8,6 @@ if (!isset($_SESSION['user_id'])) {
 }
 
 $user_id = (int)$_SESSION['user_id'];
-
 $keyword = "";
 
 if (isset($_GET['keyword'])) {
@@ -20,12 +18,11 @@ if (isset($_GET['keyword'])) {
     SELECT *
     FROM travel_agencies
     WHERE user_id='$user_id'
-    AND (
+    AND(
         agency_name LIKE '%$keyword%'
         OR business_type LIKE '%$keyword%'
         OR address LIKE '%$keyword%'
-    )
-    ";
+    )";
 } else {
 
     $sql = "
@@ -37,6 +34,18 @@ if (isset($_GET['keyword'])) {
 
 $result = mysqli_query($conn, $sql);
 
+$first = mysqli_fetch_assoc(
+    mysqli_query(
+        $conn,
+        "SELECT agency_id
+FROM travel_agencies
+WHERE user_id='$user_id'
+LIMIT 1"
+    )
+);
+
+$first_id = $first['agency_id'] ?? 0;
+
 ?>
 
 <!DOCTYPE html>
@@ -47,240 +56,375 @@ $result = mysqli_query($conn, $sql);
     <title>Công ty lữ hành của tôi</title>
 
     <style>
-        body {
-            font-family: 'Segoe UI', sans-serif;
-            background: #f4f6f9;
+        * {
             margin: 0;
-            padding: 20px;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI';
         }
 
-        .container {
-            width: 95%;
-            margin: auto;
-        }
-
-        .top-bar {
+        body {
             display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 25px;
+            background: #eef2f7;
         }
 
-        h2 {
+        .sidebar {
+
+            width: 260px;
+            background: #dce8f6;
+            padding: 30px;
+            min-height: 100vh;
+
+        }
+
+        .logo {
+
+            font-size: 30px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            text-align: center;
+
+        }
+
+        .sidebar a {
+
+            display: block;
+            padding: 18px;
+            margin-bottom: 15px;
+            background: white;
+            border-radius: 18px;
+            text-decoration: none;
             color: #333;
+            text-align: center;
+            font-weight: bold;
+            transition: .3s;
+
         }
 
-        .search-box {
-            display: flex;
-            gap: 10px;
-        }
+        .sidebar a:hover {
 
-        .search-box input {
-            width: 320px;
-            padding: 12px;
-            border: none;
-            border-radius: 10px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, .1);
-        }
-
-        .search-box button {
-            padding: 12px 18px;
-            border: none;
-            border-radius: 10px;
             background: #6f42c1;
             color: white;
-            cursor: pointer;
+
+        }
+
+        .main {
+
+            flex: 1;
+            padding: 30px;
+
+        }
+
+        .top-box {
+
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, .1);
+
+        }
+
+        .search-group {
+
+            display: flex;
+            gap: 15px;
+            align-items: center;
+
+        }
+
+        .search-group input {
+
+            padding: 14px;
+            width: 300px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+
         }
 
         .btn {
-            padding: 12px 18px;
+
+            padding: 14px 20px;
             border-radius: 10px;
             text-decoration: none;
             color: white;
             font-weight: bold;
+
+        }
+
+        .btn-search {
+
+            background: #6f42c1;
+            border: none;
+
+        }
+
+        .btn-add {
+
+            background: #28a745;
+
         }
 
         .btn-back {
+
             background: #6c757d;
+
+        }
+
+        .table-box {
+
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, .1);
+
         }
 
         table {
+
             width: 100%;
             border-collapse: collapse;
-            background: white;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, .08);
+
         }
 
         th {
+
             background: #6f42c1;
             color: white;
-            padding: 14px;
+            padding: 18px;
+
         }
 
         td {
-            padding: 14px;
-            border-bottom: 1px solid #ddd;
+
+            padding: 18px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+
         }
 
-        tr:hover {
-            background: #f8f9fa;
-        }
+        img {
 
-        .status {
-            background: #28a745;
-            color: white;
-            padding: 5px 12px;
-            border-radius: 30px;
-        }
+            width: 140px;
+            height: 90px;
+            object-fit: contain;
+            background: white;
+            padding: 5px;
+            border-radius: 10px;
 
-        .btn-edit {
-            background: #ffc107;
-            color: black;
-            padding: 8px 14px;
-            border-radius: 6px;
-            text-decoration: none;
-        }
-
-        .btn-delete {
-            background: #dc3545;
-            color: white;
-            padding: 8px 14px;
-            border-radius: 6px;
-            text-decoration: none;
         }
 
         .btn-view {
-            background: #17a2b8;
-            color: white;
-            padding: 8px 14px;
-            border-radius: 6px;
+
+            padding: 10px 15px;
+            background: #0d6efd;
+            border-radius: 10px;
             text-decoration: none;
+            color: white;
+
+        }
+
+        .status {
+
+            display: inline-block;
+            padding: 8px 15px;
+            background: #28a745;
+            color: white;
+            border-radius: 30px;
+
         }
     </style>
-
 </head>
 
 <body>
-    <div class="container">
-        <div class="top-bar">
-            <h2>🚌 Công ty lữ hành của tôi</h2>
-            <form method="GET" class="search-box">
 
-                <input
-                    type="text"
-                    name="keyword"
-                    placeholder="Tìm công ty lữ hành..."
-                    value="<?= htmlspecialchars($keyword) ?>">
+    <div class="sidebar">
 
-                <button type="submit">
-                    Tìm kiếm
-                </button>
-                <a
-                    href="my_travel.php"
-                    class="btn btn-back">
-                    Làm mới
-                </a>
-            </form>
-
-            <div>
-                <a
-                    href="add.php"
-                    class="btn"
-                    style="background:#28a745;">
-                    + Thêm công ty
-                </a>
-
-                <a
-                    href="../index.php"
-                    class="btn btn-back">
-                    ← Quản lý doanh nghiệp
-                </a>
-            </div>
+        <div class="logo">
+            Hội viên
         </div>
 
-        <table>
-            <tr>
-                <th>ID</th>
-                <th>Ảnh</th>
-                <th>Tên công ty</th>
-                <th>Người đại diện</th>
-                <th>Loại hình</th>
-                <th>Trạng thái</th>
-                <th>Thao tác</th>
-            </tr>
+        <a href="../index.php">
+            🏠 Trang chủ
+        </a>
 
-            <?php while ($row = mysqli_fetch_assoc($result)) { ?>
-                <tr>
-                    <td><?= $row['agency_id'] ?></td>
-                    <td>
-                        <?php
+        <a href="edit.php?id=<?= $first_id ?>">
+            📝 Cập nhật thông tin
+        </a>
 
-                        if (!empty($row['image'])) {
+        <a href="view.php?id=<?= $first_id ?>">
+            🚌 Thông tin sản phẩm
+        </a>
 
-                            $image = "../../../" . $row['image'];
-                        } else {
+        <a href="/tourism_association/login/logout.php">
+            🚪 Đăng xuất
+        </a>
 
-                            $image = "../../../assets/images/travel_agencies/default.png";
-                        }
-
-                        ?>
-
-                        <img
-                            src="<?= $image ?>"
-                            width="120"
-                            height="80"
-                            style="
-                        object-fit:contain;
-                        background:white;
-                        padding:5px;
-                        border-radius:8px;
-                    ">
-                    </td>
-
-                    <td>
-                        <a href="view.php?id=<?= $row['agency_id'] ?>">
-                            <?= htmlspecialchars($row['agency_name']) ?>
-                        </a>
-                    </td>
-
-                    <td>
-                        <?= htmlspecialchars($row['representative']) ?>
-                    </td>
-
-                    <td>
-                        <?= htmlspecialchars($row['business_type']) ?>
-                    </td>
-
-                    <td>
-                        <span class="status">
-                            <?= htmlspecialchars($row['status']) ?>
-                        </span>
-                    </td>
-
-                    <td>
-                        <a
-                            href="edit.php?id=<?= $row['agency_id'] ?>"
-                            class="btn-edit">
-                            Sửa
-                        </a>
-
-                        <a
-                            href="delete.php?id=<?= $row['agency_id'] ?>"
-                            class="btn-delete"
-                            onclick="return confirm('Bạn chắc chắn muốn xóa?')">
-                            Xóa
-                        </a>
-
-                        <a
-                            href="view.php?id=<?= $row['agency_id'] ?>"
-                            class="btn-view">
-                            Xem chi tiết
-                        </a>
-                    </td>
-                </tr>
-            <?php } ?>
-        </table>
     </div>
+
+
+    <div class="main">
+
+        <div class="top-box">
+
+            <form method="GET">
+
+                <div class="search-group">
+
+                    <input
+                        type="text"
+                        name="keyword"
+                        placeholder="Tìm công ty..."
+                        value="<?= htmlspecialchars($keyword) ?>">
+
+                    <button
+                        class="btn btn-search"
+                        type="submit">
+
+                        Tìm kiếm
+
+                    </button>
+
+                    <a
+                        href="add.php"
+                        class="btn btn-add">
+
+                        + Thêm
+
+                    </a>
+
+                    <a
+                        href="edit.php?id=<?= $first_id ?>"
+                        class="btn"
+                        style="background:#ffc107;color:black;">
+
+                        Sửa
+
+                    </a>
+
+                    <a
+                        href="delete.php?id=<?= $first_id ?>"
+                        class="btn"
+                        style="background:#dc3545;"
+                        onclick="return confirm('Bạn chắc chắn muốn xóa?')">
+
+                        Xóa
+
+                    </a>
+
+                    <a
+                        href="my_travel.php"
+                        class="btn btn-back">
+
+                        Làm mới
+
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+
+        <div class="table-box">
+
+            <table>
+
+                <tr>
+
+                    <th>ID</th>
+                    <th>Tên</th>
+                    <th>Logo</th>
+                    <th>Đại diện</th>
+                    <th>Loại hình</th>
+                    <th>Trạng thái</th>
+                    <th>Xem</th>
+
+                </tr>
+
+                <?php while ($row = mysqli_fetch_assoc($result)) { ?>
+
+                    <tr>
+
+                        <td>
+                            <?= $row['agency_id'] ?>
+                        </td>
+
+                        <td>
+
+                            <a href="view.php?id=<?= $row['agency_id'] ?>">
+
+                                <?= htmlspecialchars($row['agency_name']) ?>
+
+                            </a>
+
+                        </td>
+
+                        <td>
+
+                            <?php
+
+                            if (!empty($row['image'])) {
+
+                                $image = "../../../" . $row['image'];
+                            } else {
+
+                                $image = "../../../assets/images/travel_agencies/default.png";
+                            }
+
+                            ?>
+
+                            <img src="<?= $image ?>">
+
+                        </td>
+
+                        <td>
+
+                            <?= htmlspecialchars($row['representative']) ?>
+
+                        </td>
+
+                        <td>
+
+                            <?= htmlspecialchars($row['business_type']) ?>
+
+                        </td>
+
+                        <td>
+
+                            <span class="status">
+
+                                <?= htmlspecialchars($row['status']) ?>
+
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            <a
+                                class="btn-view"
+                                href="view.php?id=<?= $row['agency_id'] ?>">
+
+                                Xem chi tiết
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                <?php } ?>
+
+            </table>
+
+        </div>
+
+    </div>
+
     <?php include '../../../uploads/translate.php'; ?>
+
 </body>
+
 </html>
