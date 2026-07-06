@@ -1,10 +1,12 @@
 <?php
-session_start();
 require_once '../../../config/database.php';
 
 if (
     !isset($_SESSION['user_id']) ||
-    ($_SESSION['role'] != 'admin' && $_SESSION['role'] != 'member')
+    (
+        $_SESSION['role'] != 'admin' &&
+        $_SESSION['role'] != 'member'
+    )
 ) {
     header("Location:index.php");
     exit();
@@ -17,14 +19,16 @@ if ($_SESSION['role'] == "admin") {
 
     $result = mysqli_query(
         $conn,
-        "SELECT * FROM attractions
+        "SELECT *
+        FROM attractions
         WHERE attraction_id=$id"
     );
 } else {
 
     $result = mysqli_query(
         $conn,
-        "SELECT * FROM attractions
+        "SELECT *
+        FROM attractions
         WHERE attraction_id=$id
         AND user_id=$user_id"
     );
@@ -36,23 +40,20 @@ if (!$row) {
     die("Không tìm thấy khu vui chơi.");
 }
 
-if (!isset($row['map_link'])) {
-    $row['map_link'] = "";
-}
+$row['map_link'] = $row['map_link'] ?? "";
 
 if (isset($_POST['submit'])) {
 
     $attraction_name = $_POST['attraction_name'];
-    $address = $_POST['address'];
-    $adult_ticket = $_POST['adult_ticket'];
-    $child_ticket = $_POST['child_ticket'];
-    $open_time = $_POST['open_time'];
-    $close_time = $_POST['close_time'];
-    $capacity = $_POST['capacity'];
+    $address         = $_POST['address'];
+    $adult_ticket    = $_POST['adult_ticket'];
+    $child_ticket    = $_POST['child_ticket'];
+    $open_time       = $_POST['open_time'];
+    $close_time      = $_POST['close_time'];
+    $capacity        = $_POST['capacity'];
     $attraction_type = $_POST['attraction_type'];
-    $status = $_POST['status'];
-
-    $map_link = $_POST['map_link'] ?? "";
+    $status          = $_POST['status'];
+    $map_link        = $_POST['map_link'] ?? "";
 
     $image = $row['image'];
 
@@ -75,17 +76,17 @@ if (isset($_POST['submit'])) {
     }
 
     $sql = "
-    UPDATE attractions SET
-    image='$image',
-    attraction_name='$attraction_name',
-    address='$address',
-    adult_ticket='$adult_ticket',
-    child_ticket='$child_ticket',
-    open_time='$open_time',
-    close_time='$close_time',
-    capacity='$capacity',
-    attraction_type='$attraction_type',
-    status='$status'
+        UPDATE attractions SET
+            image='$image',
+            attraction_name='$attraction_name',
+            address='$address',
+            adult_ticket='$adult_ticket',
+            child_ticket='$child_ticket',
+            open_time='$open_time',
+            close_time='$close_time',
+            capacity='$capacity',
+            attraction_type='$attraction_type',
+            status='$status'
     ";
 
     $check = mysqli_query(
@@ -113,331 +114,283 @@ if (isset($_POST['submit'])) {
 
     exit();
 }
+
+/* ===== Layout ===== */
+
+$title = "Cập nhật khu vui chơi";
+
+include "../../layouts/header.php";
+include "../../layouts/sidebar.php";
 ?>
 
-<!DOCTYPE html>
-<html lang="vi">
-
-<head>
-
-    <meta charset="UTF-8">
-    <title>Cập nhật khu vui chơi</title>
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', sans-serif;
-            background: #eef2f7;
-            padding: 40px;
-        }
-
-        .container {
-            max-width: 900px;
-            margin: auto;
-            background: white;
-            padding: 40px;
-            border-radius: 20px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, .1);
-        }
-
-        h2 {
-            text-align: center;
-            font-size: 35px;
-            margin-bottom: 10px;
-            color: #17a2b8;
-        }
-
-        .subtitle {
-            text-align: center;
-            color: #666;
-            margin-bottom: 35px;
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 600;
-            color: #333;
-        }
+<style>
+    .page-box {
+        background: #fff;
+        max-width: 900px;
+        margin: auto;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, .1);
+    }
+
+    .page-box h2 {
+        text-align: center;
+        font-size: 34px;
+        color: #17a2b8;
+        margin-bottom: 10px;
+    }
+
+    .subtitle {
+        text-align: center;
+        color: #666;
+        margin-bottom: 35px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+    }
+
+    input,
+    select,
+    textarea {
+        width: 100%;
+        padding: 14px;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        font-size: 15px;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+        outline: none;
+        border-color: #17a2b8;
+        box-shadow: 0 0 8px rgba(23, 162, 184, .2);
+    }
+
+    textarea {
+        resize: none;
+        height: 90px;
+    }
+
+    .preview {
+        width: 220px;
+        border-radius: 12px;
+        margin-bottom: 10px;
+        display: block;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, .15);
+    }
+
+    .btn-group {
+        display: flex;
+        gap: 12px;
+        margin-top: 30px;
+    }
+
+    .btn-save {
+        background: #28a745;
+        color: #fff;
+        padding: 12px 25px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    .btn-save:hover {
+        background: #218838;
+    }
+
+    .btn-back {
+        background: #6c757d;
+        color: #fff;
+        padding: 12px 25px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .btn-back:hover {
+        background: #545b62;
+    }
+</style>
+
+<div class="page-box">
 
-        input,
-        select,
-        textarea {
+    <h2>🎡 Cập nhật Khu vui chơi</h2>
 
-            width: 100%;
-            padding: 14px;
-            border: 1px solid #ddd;
-            border-radius: 10px;
-            font-size: 15px;
-            transition: .3s;
+    <p class="subtitle">
+        Chỉnh sửa thông tin khu vui chơi
+    </p>
 
-        }
+    <form method="POST" enctype="multipart/form-data">
 
-        textarea {
-            resize: none;
-            height: 90px;
-        }
+        <div class="form-group">
+            <label>Tên khu vui chơi</label>
 
-        input:focus,
-        select:focus,
-        textarea:focus {
+            <input
+                type="text"
+                name="attraction_name"
+                value="<?= htmlspecialchars($row['attraction_name']) ?>"
+                required>
+        </div>
 
-            outline: none;
-            border-color: #17a2b8;
-            box-shadow: 0 0 8px rgba(23, 162, 184, .2);
+        <div class="form-group">
 
-        }
+            <label>Ảnh hiện tại</label>
 
-        .preview {
+            <?php if (!empty($row['image'])) { ?>
 
-            width: 200px;
-            border-radius: 10px;
-            margin-bottom: 10px;
-            display: block;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, .15);
+                <img
+                    src="../../../uploads/attractions/<?= $row['image'] ?>"
+                    class="preview">
 
-        }
+            <?php } else { ?>
 
-        .btn-group {
+                <img
+                    src="../../../assets/images/attractions/default.jpg"
+                    class="preview">
 
-            margin-top: 30px;
-            display: flex;
-            gap: 10px;
+            <?php } ?>
 
-        }
+            <input
+                type="file"
+                name="image"
+                accept="image/*">
 
-        .btn-save {
+        </div>
 
-            background: #28a745;
-            color: white;
-            padding: 12px 25px;
-            border: none;
-            border-radius: 10px;
-            cursor: pointer;
-            font-size: 15px;
-            font-weight: bold;
+        <div class="form-group">
 
-        }
+            <label>Địa chỉ</label>
 
-        .btn-save:hover {
-            background: #218838;
-        }
+            <input
+                type="text"
+                name="address"
+                value="<?= htmlspecialchars($row['address']) ?>">
 
-        .btn-back {
+        </div>
 
-            background: #6c757d;
-            padding: 12px 25px;
-            border-radius: 10px;
-            color: white;
-            text-decoration: none;
-            font-weight: bold;
+        <div class="form-group">
 
-        }
+            <label>Google Maps</label>
 
-        .btn-back:hover {
-            background: #545b62;
-        }
-    </style>
+            <textarea
+                name="map_link"><?= htmlspecialchars($row['map_link']) ?></textarea>
 
-</head>
+        </div>
 
-<body>
+        <div class="form-group">
 
-    <div class="container">
+            <label>Giá vé người lớn</label>
 
-        <h2>🎡 Cập nhật Khu vui chơi</h2>
+            <input
+                type="number"
+                name="adult_ticket"
+                value="<?= $row['adult_ticket'] ?>">
 
-        <p class="subtitle">
-            Chỉnh sửa thông tin khu vui chơi
-        </p>
+        </div>
 
-        <form method="POST" enctype="multipart/form-data">
+        <div class="form-group">
 
-            <div class="form-group">
+            <label>Giá vé trẻ em</label>
 
-                <label>Tên khu vui chơi</label>
+            <input
+                type="number"
+                name="child_ticket"
+                value="<?= $row['child_ticket'] ?>">
 
-                <input
-                    type="text"
-                    name="attraction_name"
-                    value="<?= $row['attraction_name'] ?>"
-                    required>
+        </div>
 
-            </div>
+        <div class="form-group">
 
-            <div class="form-group">
+            <label>Giờ mở cửa</label>
 
-                <label>Ảnh hiện tại</label>
+            <input
+                type="time"
+                name="open_time"
+                value="<?= $row['open_time'] ?>">
 
-                <?php if (!empty($row['image'])) { ?>
+        </div>
 
-                    <img
-                        src="../../../uploads/attractions/<?= $row['image'] ?>"
-                        class="preview"
-                        alt="Ảnh hiện tại">
+        <div class="form-group">
 
-                <?php } else { ?>
+            <label>Giờ đóng cửa</label>
 
-                    <img
-                        src="../../../assets/images/attractions/default.jpg"
-                        class="preview"
-                        alt="Chưa có ảnh">
+            <input
+                type="time"
+                name="close_time"
+                value="<?= $row['close_time'] ?>">
 
-                <?php } ?>
+        </div>
 
-                <input
-                    type="file"
-                    name="image"
-                    accept="image/*">
+        <div class="form-group">
 
-            </div>
+            <label>Sức chứa</label>
 
-            <div class="form-group">
+            <input
+                type="number"
+                name="capacity"
+                value="<?= $row['capacity'] ?>">
 
-                <label>Địa chỉ</label>
+        </div>
 
-                <input
-                    type="text"
-                    name="address"
-                    value="<?= $row['address'] ?>">
+        <div class="form-group">
 
-            </div>
+            <label>Loại hình</label>
 
-            <div class="form-group">
+            <input
+                type="text"
+                name="attraction_type"
+                value="<?= htmlspecialchars($row['attraction_type']) ?>">
 
-                <label>Google Maps</label>
+        </div>
 
-                <textarea
-                    name="map_link"><?= $row['map_link'] ?></textarea>
+        <div class="form-group">
 
-            </div>
+            <label>Trạng thái</label>
 
-            <div class="form-group">
+            <select name="status">
 
-                <label>Giá vé người lớn</label>
+                <option value="Hoạt động"
+                    <?= ($row['status'] == "Hoạt động") ? 'selected' : ''; ?>>
+                    Hoạt động
+                </option>
 
-                <input
-                    type="number"
-                    name="adult_ticket"
-                    value="<?= $row['adult_ticket'] ?>">
+                <option value="Tạm ngưng"
+                    <?= ($row['status'] == "Tạm ngưng") ? 'selected' : ''; ?>>
+                    Tạm ngưng
+                </option>
 
-            </div>
+            </select>
 
-            <div class="form-group">
+        </div>
 
-                <label>Giá vé trẻ em</label>
+        <div class="btn-group">
 
-                <input
-                    type="number"
-                    name="child_ticket"
-                    value="<?= $row['child_ticket'] ?>">
+            <button
+                class="btn-save"
+                name="submit"
+                type="submit">
+                💾 Cập nhật
+            </button>
 
-            </div>
+            <a
+                class="btn-back"
+                href="my_attraction.php">
+                ← Quay lại
+            </a>
+        </div>
+    </form>
+</div>
 
-            <div class="form-group">
-
-                <label>Giờ mở cửa</label>
-
-                <input
-                    type="time"
-                    name="open_time"
-                    value="<?= $row['open_time'] ?>">
-
-            </div>
-
-            <div class="form-group">
-
-                <label>Giờ đóng cửa</label>
-
-                <input
-                    type="time"
-                    name="close_time"
-                    value="<?= $row['close_time'] ?>">
-
-            </div>
-
-            <div class="form-group">
-
-                <label>Sức chứa</label>
-
-                <input
-                    type="number"
-                    name="capacity"
-                    value="<?= $row['capacity'] ?>">
-
-            </div>
-
-            <div class="form-group">
-
-                <label>Loại hình</label>
-
-                <input
-                    type="text"
-                    name="attraction_type"
-                    value="<?= $row['attraction_type'] ?>">
-
-            </div>
-
-            <div class="form-group">
-
-                <label>Trạng thái</label>
-
-                <select name="status">
-
-                    <option value="Hoạt động"
-                        <?= ($row['status'] == "Hoạt động") ? 'selected' : ''; ?>>
-
-                        Hoạt động
-
-                    </option>
-
-                    <option value="Tạm ngưng"
-                        <?= ($row['status'] == "Tạm ngưng") ? 'selected' : ''; ?>>
-
-                        Tạm ngưng
-
-                    </option>
-
-                </select>
-
-            </div>
-
-            <div class="btn-group">
-
-                <button
-                    class="btn-save"
-                    type="submit"
-                    name="submit">
-
-                    💾 Cập nhật
-
-                </button>
-
-                <a
-                    href="<?= ($_SESSION['role'] == "admin") ? 'index.php' : 'my_attraction.php' ?>"
-                    class="btn-back">
-
-                    ← Quay lại
-
-                </a>
-
-            </div>
-
-        </form>
-
-    </div>
-
-    <?php include '../../../uploads/translate.php'; ?>
-
-</body>
-
-</html>
+<?php
+include "../../layouts/footer.php";
+?>
+<?php include '../../../uploads/translate.php'; ?>

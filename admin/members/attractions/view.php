@@ -13,10 +13,21 @@ $row = mysqli_fetch_assoc($result);
 $map = $row['map_link'];
 
 /* Ảnh */
-if (!empty($row['image']) && file_exists("../../../uploads/attractions/" . $row['image'])) {
+if (!empty($row['image'])) {
 
-    // Ảnh do hội viên upload
-    $image = "../../../uploads/attractions/" . $row['image'];
+    // Nếu DB đã lưu uploads/...
+    if (file_exists("../../../" . $row['image'])) {
+
+        $image = "../../../" . $row['image'];
+    }
+    // Nếu DB chỉ lưu tên file
+    elseif (file_exists("../../../uploads/attractions/" . $row['image'])) {
+
+        $image = "../../../uploads/attractions/" . $row['image'];
+    } else {
+
+        $image = "../../../assets/images/attractions/default.jpg";
+    }
 } elseif ($row['attraction_name'] == "Công viên Văn Lang") {
 
     $image = "../../../assets/images/attractions/vanlang.webp";

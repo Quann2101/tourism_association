@@ -1,14 +1,23 @@
 <?php
 session_start();
-
 require_once '../../../config/database.php';
 
-if (!isset($_SESSION['user_id'])) {
-    header("Location: ../../../login.php");
+if (
+    !isset($_SESSION['user_id']) ||
+    (
+        $_SESSION['role'] != 'admin' &&
+        $_SESSION['role'] != 'member'
+    )
+) {
+    header("Location:index.php");
     exit();
 }
 
 $user_id = (int)$_SESSION['user_id'];
+
+$action = $_GET['action'] ?? "list";
+
+$id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 
 $keyword = "";
 
@@ -20,12 +29,11 @@ if (isset($_GET['keyword'])) {
     SELECT *
     FROM attractions
     WHERE user_id='$user_id'
-    AND (
+    AND(
         attraction_name LIKE '%$keyword%'
         OR address LIKE '%$keyword%'
         OR attraction_type LIKE '%$keyword%'
-    )
-    ";
+    )";
 } else {
 
     $sql = "
@@ -36,68 +44,17 @@ if (isset($_GET['keyword'])) {
 }
 
 $result = mysqli_query($conn, $sql);
+
+$title = "Khu vui chơi của tôi";
+
+include "../../layouts/header.php";
+include "../../layouts/sidebar.php";
 ?>
 
-<!DOCTYPE html>
-<html lang="vi">
-
-<head>
-    <meta charset="UTF-8">
-    <title>Khu vui chơi của tôi</title>
+<div class="main">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI';
-        }
-
-        body {
-            display: flex;
-            background: #eef2f7;
-            font-family: 'Segoe UI';
-            margin: 0;
-        }
-
-        .sidebar {
-            width: 260px;
-            background: #dce8f6;
-            padding: 30px;
-            min-height: 100vh;
-        }
-
-        .logo {
-            font-size: 30px;
-            font-weight: bold;
-            margin-bottom: 30px;
-            text-align: center;
-        }
-
-        .sidebar a {
-            display: block;
-            padding: 18px;
-            margin-bottom: 15px;
-            background: white;
-            border-radius: 18px;
-            text-decoration: none;
-            color: #333;
-            text-align: center;
-            font-weight: bold;
-            transition: .3s;
-        }
-
-        .sidebar a:hover {
-            background: #17a2b8;
-            color: white;
-        }
-
-        .main {
-            flex: 1;
-            padding: 30px;
-        }
-
         .top-box {
-            background: white;
+            background: #fff;
             padding: 25px;
             border-radius: 20px;
             margin-bottom: 25px;
@@ -139,7 +96,7 @@ $result = mysqli_query($conn, $sql);
         }
 
         .table-box {
-            background: white;
+            background: #fff;
             border-radius: 20px;
             overflow: hidden;
             box-shadow: 0 5px 20px rgba(0, 0, 0, .1);
@@ -152,7 +109,7 @@ $result = mysqli_query($conn, $sql);
 
         th {
             background: #17a2b8;
-            color: white;
+            color: #fff;
             padding: 18px;
         }
 
@@ -174,95 +131,56 @@ $result = mysqli_query($conn, $sql);
             background: #0d6efd;
             border-radius: 10px;
             text-decoration: none;
-            color: white;
+            color: #fff;
         }
     </style>
 
-<body>
-    <div class="sidebar">
-        <div class="logo">
-            Hội viên
-        </div>
+    <div class="top-box">
+        <form method="GET">
+            <div class="search-group">
+                <input
+                    type="text"
+                    name="keyword"
+                    placeholder="Tìm khu vui chơi..."
+                    value="<?= htmlspecialchars($keyword) ?>">
 
-        <a href="../index.php">
-            🏠 Trang chủ
-        </a>
+                <button
+                    class="btn btn-search"
+                    type="submit">
+                    Tìm kiếm
+                </button>
 
-        <?php
-        $first = mysqli_fetch_assoc(
-            mysqli_query(
-                $conn,
-                "SELECT attraction_id
-            FROM attractions
-            WHERE user_id='$user_id'
-            LIMIT 1"
-            )
-        );
+                <a href="my_attraction.php?action=add" class="btn btn-add">
+                    + Thêm
+                </a>
 
-        $first_id = $first['attraction_id'] ?? 0;
-        ?>
+                <a
+                    href="#"
+                    id="btnEdit"
+                    class="btn"
+                    style="background:#ffc107;color:black;">
+                    Sửa
+                </a>
 
-        <a href="edit.php?id=<?= $first_id ?>">
-            📝 Cập nhập thông tin
-        </a>
+                <a
+                    href="#"
+                    id="btnDelete"
+                    class="btn"
+                    style="background:#dc3545;">
+                    Xóa
+                </a>
 
-        <a href="view.php?id=<?= $first_id ?>">
-            🎡 Thông tin sản phẩm
-        </a>
+                <a
+                    href="my_attraction.php"
+                    class="btn btn-back">
+                    Làm mới
+                </a>
 
-        <a href="/tourism_association/login/logout.php">
-            🚪 Đăng xuất
-        </a>
-
+            </div>
+        </form>
     </div>
 
-    <div class="main">
-        <div class="top-box">
-            <form method="GET">
-                <div class="search-group">
-                    <input
-                        type="text"
-                        name="keyword"
-                        placeholder="Tìm khu vui chơi..."
-                        value="<?= htmlspecialchars($keyword) ?>">
-
-                    <button
-                        class="btn btn-search"
-                        type="submit">
-                        Tìm kiếm
-                    </button>
-
-                    <a
-                        href="add.php"
-                        class="btn btn-add">
-                        + Thêm
-                    </a>
-
-                    <a
-                        href="#"
-                        id="btnEdit"
-                        class="btn"
-                        style="background:#ffc107;color:black;">
-                        Sửa
-                    </a>
-
-                    <a
-                        href="#"
-                        id="btnDelete"
-                        class="btn"
-                        style="background:#dc3545;">
-                        Xóa
-                    </a>
-
-                    <a
-                        href="my_attraction.php"
-                        class="btn btn-back">
-                        Làm mới
-                    </a>
-                </div>
-            </form>
-        </div>
-
+    <?php if ($action == "list") { ?>
         <div class="table-box">
             <table>
                 <tr>
@@ -275,52 +193,60 @@ $result = mysqli_query($conn, $sql);
                     <th>Địa chỉ</th>
                     <th>Giá</th>
                     <th>Xem</th>
+
                 </tr>
 
                 <?php while ($row = mysqli_fetch_assoc($result)) { ?>
                     <tr>
+
                         <td>
                             <input
                                 type="checkbox"
                                 class="item"
                                 value="<?= $row['attraction_id'] ?>">
                         </td>
+
                         <td>
                             <?= $row['attraction_id'] ?>
                         </td>
 
                         <td>
-                            <a
-                                href="view.php?id=<?= $row['attraction_id'] ?>">
+                            <a href="my_attraction.php?action=view&id=<?= $row['attraction_id'] ?>">
                                 <?= htmlspecialchars($row['attraction_name']) ?>
                             </a>
                         </td>
 
                         <td>
                             <?php
-                            if (!empty($row['image']) && file_exists("../../../uploads/attractions/" . $row['image'])) {
+                            if (!empty($row['image'])) {
+
                                 $image = "../../../uploads/attractions/" . $row['image'];
+
+                                if (!file_exists($image)) {
+
+                                    $image = "../../../" . $row['image'];
+                                }
                             } else {
+
                                 $image = "../../../assets/images/attractions/default.jpg";
                             }
                             ?>
-
-                            <img src="<?= $image ?>" width="140" height="90" style="object-fit:cover;border-radius:10px;">
+                            <img src="<?= $image ?>">
                         </td>
-
 
                         <td>
                             <?= htmlspecialchars($row['address']) ?>
                         </td>
 
                         <td>
-                            <?= number_format($row['adult_ticket']) ?>VNĐ
+                            <?= number_format($row['adult_ticket']) ?> VNĐ
                         </td>
 
                         <td>
+
                             <a
                                 class="btn-view"
-                                href="view.php?id=<?= $row['attraction_id'] ?>">
+                                href="my_attraction.php?action=view&id=<?= $row['attraction_id'] ?>">
                                 Xem chi tiết
                             </a>
                         </td>
@@ -328,15 +254,26 @@ $result = mysqli_query($conn, $sql);
                 <?php } ?>
             </table>
         </div>
-    </div>
+    <?php } ?>
 
+    <?php
+
+    if ($action == "add") {
+
+        include "add.php";
+    } elseif ($action == "edit") {
+
+        include "edit.php";
+    } elseif ($action == "view") {
+
+        include "view.php";
+    }
+
+    ?>
     <script>
         document.getElementById("checkAll").addEventListener("change", function() {
-
             let checked = this.checked;
-
             document.querySelectorAll(".item").forEach(function(item) {
-
                 item.checked = checked;
 
             });
@@ -344,15 +281,10 @@ $result = mysqli_query($conn, $sql);
         });
 
         document.getElementById("btnEdit").onclick = function() {
-
             let checked = document.querySelectorAll(".item:checked");
-
             if (checked.length == 0) {
-
                 alert("Vui lòng chọn 1 khu vui chơi để sửa.");
-
                 return;
-
             }
 
             if (checked.length > 1) {
@@ -362,19 +294,14 @@ $result = mysqli_query($conn, $sql);
                 return;
 
             }
-
-            location.href = "edit.php?id=" + checked[0].value;
-
+            location.href =
+                "my_attraction.php?action=edit&id=" + checked[0].value;
         };
 
         document.getElementById("btnDelete").onclick = function() {
-
             let checked = document.querySelectorAll(".item:checked");
-
             if (checked.length == 0) {
-
                 alert("Vui lòng chọn khu vui chơi cần xóa.");
-
                 return;
 
             }
@@ -388,7 +315,6 @@ $result = mysqli_query($conn, $sql);
             let ids = [];
 
             checked.forEach(function(item) {
-
                 ids.push(item.value);
 
             });
@@ -397,8 +323,5 @@ $result = mysqli_query($conn, $sql);
 
         };
     </script>
-    <?php include '../../../uploads/translate.php'; ?>
-</body>
-</head>
 
-</html>
+    <?php include "../../layouts/footer.php"; ?>
