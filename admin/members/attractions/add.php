@@ -14,6 +14,7 @@ if (
 }
 
 if (isset($_POST['submit'])) {
+
     $map_link = $_POST['map_link'];
     $user_id = $_SESSION['user_id'];
     $attraction_name = $_POST['attraction_name'];
@@ -26,39 +27,74 @@ if (isset($_POST['submit'])) {
     $attraction_type = $_POST['attraction_type'];
     $status = $_POST['status'];
 
+    // Upload ảnh
+    $image = "";
+
+    if (isset($_FILES['image']) && $_FILES['image']['error'] == 0) {
+
+        $target_dir = "../../../uploads/attractions/";
+
+        // Nếu chưa có thư mục thì tạo
+        if (!is_dir($target_dir)) {
+            mkdir($target_dir, 0777, true);
+        }
+
+        // Lấy phần mở rộng file
+        $extension = strtolower(pathinfo($_FILES["image"]["name"], PATHINFO_EXTENSION));
+
+        // Chỉ cho phép các định dạng này
+        $allow = array("jpg", "jpeg", "png", "gif", "webp");
+
+        if (in_array($extension, $allow)) {
+
+            // Đổi tên file để tránh trùng
+            $image = time() . "_" . rand(1000, 9999) . "." . $extension;
+
+            move_uploaded_file(
+                $_FILES["image"]["tmp_name"],
+                $target_dir . $image
+            );
+        }
+    }
+
     mysqli_query($conn, "
-    INSERT INTO attractions(
-        user_id,
-        attraction_name,
-        address,
-        adult_ticket,
-        child_ticket,
-        open_time,
-        close_time,
-        capacity,
-        attraction_type,
-        map_link,
-        status
-    )
-    VALUES(
-        '$user_id',
-        '$attraction_name',
-        '$address',
-        '$adult_ticket',
-        '$child_ticket',
-        '$open_time',
-        '$close_time',
-        '$capacity',
-        '$attraction_type',
-        '$map_link',
-        '$status'
-    )
+        INSERT INTO attractions(
+            user_id,
+            attraction_name,
+            address,
+            adult_ticket,
+            child_ticket,
+            open_time,
+            close_time,
+            capacity,
+            attraction_type,
+            map_link,
+            image,
+            status
+        )
+        VALUES(
+            '$user_id',
+            '$attraction_name',
+            '$address',
+            '$adult_ticket',
+            '$child_ticket',
+            '$open_time',
+            '$close_time',
+            '$capacity',
+            '$attraction_type',
+            '$map_link',
+            '$image',
+            '$status'
+        )
     ");
+
     if ($_SESSION['role'] == "admin") {
         header("Location:index.php");
     } else {
         header("Location:my_attraction.php");
     }
+
+    exit();
 }
 ?>
 
@@ -173,11 +209,20 @@ if (isset($_POST['submit'])) {
             Quản lý thông tin khu vui chơi trong hệ thống
         </p>
 
-        <form method="post">
+        <form method="post" enctype="multipart/form-data">
 
             <div class="form-group">
                 <label>Tên khu vui chơi</label>
                 <input type="text" name="attraction_name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Ảnh khu vui chơi</label>
+                <input
+                    type="file"
+                    name="image"
+                    accept="image/*"
+                    required>
             </div>
 
             <div class="form-group">
@@ -254,7 +299,7 @@ if (isset($_POST['submit'])) {
                     ← Quay lại
                 </a>
             <?php } ?>
-        </form>
+            </form>
     </div>
     <?php include '../../../uploads/translate.php'; ?>
 </body>

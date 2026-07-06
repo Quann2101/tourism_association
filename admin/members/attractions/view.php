@@ -13,20 +13,26 @@ $row = mysqli_fetch_assoc($result);
 $map = $row['map_link'];
 
 /* Ảnh */
-if (!empty($row['image'])) {
-    $image = "../../../" . $row['image'];
+if (!empty($row['image']) && file_exists("../../../uploads/attractions/" . $row['image'])) {
+
+    // Ảnh do hội viên upload
+    $image = "../../../uploads/attractions/" . $row['image'];
 } elseif ($row['attraction_name'] == "Công viên Văn Lang") {
+
     $image = "../../../assets/images/attractions/vanlang.webp";
 } elseif ($row['attraction_name'] == "Vườn Vua Resort & Villas") {
+
     $image = "../../../assets/images/attractions/vuonvua.jpg";
 } elseif ($row['attraction_name'] == "Đầm Ao Châu") {
+
     $image = "../../../assets/images/attractions/aochau.jpg";
 } elseif ($row['attraction_name'] == "Khu Di tích lịch sử Đền Hùng") {
+
     $image = "../../../assets/images/attractions/denhung.webp";
 } else {
+
     $image = "../../../assets/images/attractions/default.jpg";
 }
-
 ?>
 
 <!DOCTYPE html>
@@ -34,9 +40,7 @@ if (!empty($row['image'])) {
 
 <head>
     <meta charset="UTF-8">
-
     <title><?= $row['attraction_name'] ?></title>
-
     <style>
         body {
             font-family: 'Segoe UI';
@@ -211,15 +215,12 @@ if (!empty($row['image'])) {
         class="banner">
 
     <div class="container">
-
         <div class="card">
-
             <h1>
                 🎡 <?= $row['attraction_name'] ?>
             </h1>
 
             <div class="info-grid">
-
                 <div class="info-box">
                     <span class="label">
                         📍 Địa chỉ
@@ -258,18 +259,12 @@ if (!empty($row['image'])) {
                     <span class="status">
                         <?= $row['status'] ?>
                     </span>
-
                 </div>
-
             </div>
 
-
             <div class="ticket-box">
-
                 <div class="ticket">
-
                     <h3>🎫 Vé người lớn</h3>
-
                     <div class="ticket-label">
                         Giá niêm yết
                     </div>
@@ -285,12 +280,9 @@ if (!empty($row['image'])) {
                     <div class="member-price">
                         <?= number_format($row['adult_ticket'] * 0.9) ?> VNĐ
                     </div>
-
                 </div>
 
-
                 <div class="ticket">
-
                     <h3>🧒 Vé trẻ em</h3>
 
                     <div class="ticket-label">
@@ -308,13 +300,10 @@ if (!empty($row['image'])) {
                     <div class="member-price">
                         <?= number_format($row['child_ticket'] * 0.9) ?> VNĐ
                     </div>
-
                 </div>
-
             </div>
 
             <div class="info-grid">
-
                 <div class="info-box">
                     <span class="label">
                         👨‍👩‍👧 Độ tuổi phù hợp
@@ -346,13 +335,10 @@ if (!empty($row['image'])) {
 
                     Lễ tân: 0210xxxxxxx
                 </div>
-
             </div>
 
             <div class="map">
-
                 <h2>🗺 Bản đồ</h2>
-
                 <iframe
                     src="<?= $map ?>"
                     width="100%"
@@ -360,14 +346,11 @@ if (!empty($row['image'])) {
                     style="border:0;"
                     loading="lazy">
                 </iframe>
-
             </div>
             <a
                 href="booking.php?id=<?= $row['attraction_id'] ?>"
                 class="btn btn-book">
-
                 🎟 Đặt vé
-
             </a>
 
             <?php if ($from == "my") { ?>
@@ -376,7 +359,6 @@ if (!empty($row['image'])) {
                 </a>
 
             <?php } else { ?>
-
                 <a href="index.php" class="back">
                     ← Quay lại
                 </a>

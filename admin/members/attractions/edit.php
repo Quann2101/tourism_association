@@ -281,14 +281,23 @@ if (isset($_POST['submit'])) {
                 <?php if (!empty($row['image'])) { ?>
 
                     <img
-                        src="../../../<?= $row['image'] ?>"
-                        class="preview">
+                        src="../../../uploads/attractions/<?= $row['image'] ?>"
+                        class="preview"
+                        alt="Ảnh hiện tại">
+
+                <?php } else { ?>
+
+                    <img
+                        src="../../../assets/images/attractions/default.jpg"
+                        class="preview"
+                        alt="Chưa có ảnh">
 
                 <?php } ?>
 
                 <input
                     type="file"
-                    name="image">
+                    name="image"
+                    accept="image/*">
 
             </div>
 
