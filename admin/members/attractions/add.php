@@ -88,9 +88,15 @@ if (isset($_POST['submit'])) {
     ");
 
     if ($_SESSION['role'] == "admin") {
-        header("Location:index.php");
+
+        echo "<script>
+    window.location='index.php';
+    </script>";
     } else {
-        header("Location:my_attraction.php");
+
+        echo "<script>
+    window.location='my_attraction.php';
+    </script>";
     }
 
     exit();
@@ -298,7 +304,7 @@ if (isset($_POST['submit'])) {
                     ← Quay lại
                 </a>
             <?php } ?>
-            </form>
+        </form>
     </div>
     <?php include '../../../uploads/translate.php'; ?>
 </body>

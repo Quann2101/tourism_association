@@ -28,11 +28,11 @@
         🎡 Khu vui chơi
     </a>
 
-    <a href="edit.php?id=<?= $first_id ?>">
+    <a href="update.php">
         📝 Cập nhật
     </a>
 
-    <a href="view.php?id=<?= $first_id ?>&from=my">
+    <a href="view_list.php">
         👁 Xem thông tin
     </a>
 

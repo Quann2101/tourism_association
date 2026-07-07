@@ -175,7 +175,6 @@ include "../../layouts/sidebar.php";
                     class="btn btn-back">
                     Làm mới
                 </a>
-
             </div>
         </form>
     </div>
@@ -257,13 +256,15 @@ include "../../layouts/sidebar.php";
     <?php } ?>
 
     <?php
-
     if ($action == "add") {
 
         include "add.php";
     } elseif ($action == "edit") {
 
         include "edit.php";
+    } elseif ($action == "update") {
+
+        include "update.php";
     } elseif ($action == "view") {
 
         include "view.php";
@@ -275,7 +276,6 @@ include "../../layouts/sidebar.php";
             let checked = this.checked;
             document.querySelectorAll(".item").forEach(function(item) {
                 item.checked = checked;
-
             });
 
         });
@@ -290,7 +290,6 @@ include "../../layouts/sidebar.php";
             if (checked.length > 1) {
 
                 alert("Chỉ được chọn 1 khu vui chơi để sửa.");
-
                 return;
 
             }
@@ -303,13 +302,10 @@ include "../../layouts/sidebar.php";
             if (checked.length == 0) {
                 alert("Vui lòng chọn khu vui chơi cần xóa.");
                 return;
-
             }
 
             if (!confirm("Bạn có chắc muốn xóa " + checked.length + " khu vui chơi?")) {
-
                 return;
-
             }
 
             let ids = [];
