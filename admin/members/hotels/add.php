@@ -24,8 +24,6 @@ if (isset($_POST['submit'])) {
     $total_rooms = $_POST['total_rooms'];
     $min_price = $_POST['min_price'];
     $max_price = $_POST['max_price'];
-    $checkin_time = $_POST['checkin_time'];
-    $checkout_time = $_POST['checkout_time'];
     $status = $_POST['status'];
 
     // ================= UPLOAD ẢNH =================
@@ -71,8 +69,6 @@ if (isset($_POST['submit'])) {
             total_rooms,
             min_price,
             max_price,
-            checkin_time,
-            checkout_time,
             map_link,
             status
         )
@@ -87,8 +83,6 @@ if (isset($_POST['submit'])) {
             '$total_rooms',
             '$min_price',
             '$max_price',
-            '$checkin_time',
-            '$checkout_time',
             '$map_link',
             '$status'
         )
@@ -262,16 +256,6 @@ if (isset($_POST['submit'])) {
             <div class="form-group">
                 <label>Giá cao nhất (VNĐ)</label>
                 <input type="number" name="max_price">
-            </div>
-
-            <div class="form-group">
-                <label>Giờ Check In</label>
-                <input type="time" name="checkin_time">
-            </div>
-
-            <div class="form-group">
-                <label>Giờ Check Out</label>
-                <input type="time" name="checkout_time">
             </div>
 
             <div class="form-group">

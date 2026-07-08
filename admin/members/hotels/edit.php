@@ -42,9 +42,8 @@ if (isset($_POST['submit'])) {
     $total_rooms   = $_POST['total_rooms'];
     $min_price     = $_POST['min_price'];
     $max_price     = $_POST['max_price'];
-    $checkin_time  = $_POST['checkin_time'];
-    $checkout_time = $_POST['checkout_time'];
     $status        = $_POST['status'];
+    $hotel_type    = $_POST['hotel_type'];
 
     // Giữ ảnh cũ
     $image = $row['image'];
@@ -95,9 +94,8 @@ if (isset($_POST['submit'])) {
             total_rooms='$total_rooms',
             min_price='$min_price',
             max_price='$max_price',
-            checkin_time='$checkin_time',
-            checkout_time='$checkout_time',
             map_link='$map_link',
+            hotel_type='$hotel_type',
             status='$status'
         WHERE hotel_id=$id"
     );
@@ -282,6 +280,26 @@ if (isset($_POST['submit'])) {
                     max="5"
                     value="<?= $row['star_rating'] ?>">
             </div>
+            <div class="form-group">
+                <label>Loại hình</label>
+                <select name="hotel_type">
+
+                    <option value="Khách sạn"
+                        <?= ($row['hotel_type'] == "Khách sạn") ? "selected" : "" ?>>
+                        Khách sạn
+                    </option>
+
+                    <option value="Homestay"
+                        <?= ($row['hotel_type'] == "Homestay") ? "selected" : "" ?>>
+                        Homestay
+                    </option>
+
+                    <option value="Village"
+                        <?= ($row['hotel_type'] == "Village") ? "selected" : "" ?>>
+                        Village
+                    </option>
+                </select>
+            </div>
 
             <div class="form-group">
                 <label>Tổng số phòng</label>
@@ -305,22 +323,6 @@ if (isset($_POST['submit'])) {
                     type="number"
                     name="max_price"
                     value="<?= $row['max_price'] ?>">
-            </div>
-
-            <div class="form-group">
-                <label>Giờ Check In</label>
-                <input
-                    type="time"
-                    name="checkin_time"
-                    value="<?= $row['checkin_time'] ?>">
-            </div>
-
-            <div class="form-group">
-                <label>Giờ Check Out</label>
-                <input
-                    type="time"
-                    name="checkout_time"
-                    value="<?= $row['checkout_time'] ?>">
             </div>
 
             <div class="form-group">

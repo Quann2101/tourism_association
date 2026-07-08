@@ -395,7 +395,7 @@ if (!empty($row['image'])) {
                     </div>
 
                     <div class="price-value">
-                        <?= number_format(800000) ?> VNĐ
+                        <?= number_format($row['min_price']) ?> VNĐ
                     </div>
 
                     <?php if (
@@ -409,9 +409,8 @@ if (!empty($row['image'])) {
                         <div class="price-label">
                             Giá hội viên
                         </div>
-
                         <div class="member-price">
-                            <?= number_format(720000) ?> VNĐ
+                            <?= number_format($row['min_price'] * 0.9) ?> VNĐ
                         </div>
 
                     <?php else: ?>
@@ -439,7 +438,7 @@ if (!empty($row['image'])) {
                     </div>
 
                     <div class="price-value">
-                        <?= number_format(1200000) ?> VNĐ
+                        <?= number_format($row['max_price']) ?> VNĐ
                     </div>
 
                     <?php if (
@@ -455,7 +454,7 @@ if (!empty($row['image'])) {
                         </div>
 
                         <div class="member-price">
-                            <?= number_format(1080000) ?> VNĐ
+                            <?= number_format($row['max_price'] * 0.9) ?> VNĐ
                         </div>
 
                     <?php else: ?>

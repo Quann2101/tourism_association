@@ -2,7 +2,6 @@
 if (session_status() == PHP_SESSION_NONE) {
     session_start();
 }
-
 ?>
 <!DOCTYPE html>
 <html lang="vi">
@@ -11,7 +10,9 @@ if (session_status() == PHP_SESSION_NONE) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hiệp Hội Du Lịch Phú Thọ</title>
+
     <link rel="stylesheet" href="/tourism_association/styles.css">
+
     <link
         rel="stylesheet"
         href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css" />
@@ -21,6 +22,7 @@ if (session_status() == PHP_SESSION_NONE) {
 
     <header>
         <div class="header-container">
+
             <div class="logo">
                 <img src="https://travelviet.net/cdn-cgi/image/width=52,quality=80,metadata=none,height=50,fit=cover,format=auto/https://images.travelviet.net/vietnam/upload_s3/6002/logo-new-mobi-1775468413.webp" alt="">
             </div>
@@ -31,6 +33,7 @@ if (session_status() == PHP_SESSION_NONE) {
                     Hệ thống quản lý hội viên và hoạt động du lịch
                 </p>
             </div>
+
             <div class="language-switcher" onclick="toggleLangMenu()">
                 🌐 Language ▼
 
@@ -63,30 +66,54 @@ if (session_status() == PHP_SESSION_NONE) {
 
                 </div>
             </div>
+
         </div>
     </header>
 
     <nav>
+
         <a href="/tourism_association/index.php">Trang chủ</a>
-        <a href="/tourism_association/menu/news.php">Tin tức</a>
-        <a href="/tourism_association/menu/events.php">Sự kiện</a>
-        <a href="/tourism_association/menu/tourism.php">Điểm đến du lịch</a>
-        <a href="/tourism_association/menu/foods.php">Ẩm thực</a>
-        <a href="/tourism_association/menu/gallery.php">Thư viện ảnh</a>
-        <a href="/tourism_association/admin/members/index.php">Hội viên</a>
+
+        <a href="/tourism_association/menu/news.php">
+            Tin tức
+        </a>
+
+        <a href="/tourism_association/menu/events.php">
+            Sự kiện
+        </a>
+
+        <a href="/tourism_association/menu/tourism.php">
+            Điểm đến du lịch
+        </a>
+
+        <a href="/tourism_association/menu/foods.php">
+            Ẩm thực
+        </a>
+
+        <a href="/tourism_association/menu/gallery.php">
+            Thư viện ảnh
+        </a>
+
+        <a href="/tourism_association/admin/members/index.php">
+            Hội viên
+        </a>
 
         <?php if (isset($_SESSION['user_id'])): ?>
 
-            <div class="user-dropdown">
-                <button class="user-btn">
-                    <?php
-                    require_once __DIR__ . '/../config/database.php';
-                    $uid = $_SESSION['user_id'];
+            <?php
+            require_once __DIR__ . '/../config/database.php';
 
-                    $sql = "SELECT avatar FROM users WHERE id='$uid'";
-                    $result = mysqli_query($conn, $sql);
-                    $headerUser = mysqli_fetch_assoc($result);
-                    ?>
+            $uid = (int)$_SESSION['user_id'];
+
+            /* Đổi tên biến để không ghi đè lên $sql và $result của các trang khác */
+            $headerSql = "SELECT avatar FROM users WHERE id = $uid";
+            $headerResult = mysqli_query($conn, $headerSql);
+            $headerUser = mysqli_fetch_assoc($headerResult);
+            ?>
+
+            <div class="user-dropdown">
+
+                <button class="user-btn">
 
                     <?php if (!empty($headerUser['avatar'])): ?>
 
@@ -101,9 +128,11 @@ if (session_status() == PHP_SESSION_NONE) {
                     <?php endif; ?>
 
                     <?php echo $_SESSION['username']; ?> ▼
+
                 </button>
 
                 <div class="dropdown-content">
+
                     <a href="/tourism_association/login/profile.php">
                         Thông tin cá nhân
                     </a>
@@ -111,7 +140,9 @@ if (session_status() == PHP_SESSION_NONE) {
                     <a href="/tourism_association/login/logout.php">
                         Đăng xuất
                     </a>
+
                 </div>
+
             </div>
 
         <?php else: ?>
@@ -119,10 +150,12 @@ if (session_status() == PHP_SESSION_NONE) {
             <a href="/tourism_association/login/login.php">
                 Đăng nhập
             </a>
-        <?php endif; ?>
-    </nav>
-    <div id="google_translate_element" style="display:none"></div>
 
+        <?php endif; ?>
+
+    </nav>
+
+    <div id="google_translate_element" style="display:none"></div>
 
     <script>
         function googleTranslateElementInit() {
@@ -147,25 +180,33 @@ if (session_status() == PHP_SESSION_NONE) {
                     select.dispatchEvent(new Event('change'));
 
                     clearInterval(interval);
+
                 }
 
             }, 500);
+
         }
     </script>
+
     <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
     <script>
         function toggleLangMenu() {
+
             document
                 .getElementById("langMenu")
                 .classList.toggle("show");
+
         }
 
         document.addEventListener("click", function(e) {
 
             if (!e.target.closest(".language-switcher")) {
+
                 document
                     .getElementById("langMenu")
                     .classList.remove("show");
+
             }
 
         });
@@ -174,10 +215,9 @@ if (session_status() == PHP_SESSION_NONE) {
     <script>
         function resetTranslate() {
 
-            document.cookie =
-                "googtrans=/vi/vi;path=/";
+            document.cookie = "googtrans=/vi/vi;path=/";
 
             location.reload();
+
         }
     </script>
-</body>

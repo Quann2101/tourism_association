@@ -215,10 +215,7 @@ if (isset($_GET['keyword'])) {
             margin: 2px;
         }
 
-        /*=========================
-      CĂN CỘT
-==========================*/
-
+        /*CĂN CỘT*/
         th:nth-child(1),
         td:nth-child(1) {
             width: 60px;
