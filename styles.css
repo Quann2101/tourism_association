@@ -1639,59 +1639,42 @@ footer {
 /* ========================= info user ============================= */
 .user-dropdown {
     position: relative;
-    display: inline-block;
+    display: flex;
+    align-items: center;
 }
-
-.user-btn {
-    background: transparent;
-    border: none;
-    color: white;
-    cursor: pointer;
-    padding: 15px;
-    font-size: 15px;
-}
-
-.dropdown-content {
-    display: none;
-    position: absolute;
-    right: 0;
-    min-width: 200px;
-    background: white;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
-    z-index: 999;
-}
-
-.dropdown-content a {
-    display: block;
-    color: #333;
-    padding: 12px;
-    text-decoration: none;
-}
-
-.dropdown-content a:hover {
-    background: #f5f5f5;
-}
-
-.user-dropdown:hover .dropdown-content {
-    display: block;
-}
-
 
 .user-btn {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
+
+    background: transparent;
+    border: none;
+    cursor: pointer;
+
+    color: #333;
+    font-size: 15px;
+    font-weight: 600;
+
+    padding: 8px 10px;
+    border-radius: 30px;
+
+    transition: .3s;
+}
+
+.user-btn:hover {
+    background: rgba(0,0,0,.05);
 }
 
 .header-avatar {
-    width: 42px;
-    height: 42px;
+    width: 36px;
+    height: 36px;
+
     border-radius: 50%;
     object-fit: cover;
-    border: 2px solid #fff;
-    cursor: pointer;
-    display: block;
-    transition: 0.3s;
+
+    border: 2px solid #17a2b8;
+    transition: .3s;
 }
 
 .header-avatar:hover {
@@ -1699,29 +1682,81 @@ footer {
 }
 
 .header-avatar-icon {
-    width: 35px;
-    height: 35px;
+    width: 36px;
+    height: 36px;
+
+    border-radius: 50%;
+
     display: flex;
     justify-content: center;
     align-items: center;
-    border-radius: 50%;
-    background: white;
-    color: #2563eb;
+
+    background: #17a2b8;
+    color: white;
+
     font-size: 18px;
 }
+
+.username {
+    max-width: 120px;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.dropdown-content {
+    display: none;
+
+    position: absolute;
+    top: 48px;
+    right: 0;
+
+    min-width: 220px;
+
+    background: #fff;
+    border-radius: 12px;
+
+    box-shadow: 0 10px 25px rgba(0,0,0,.15);
+
+    overflow: hidden;
+    z-index: 999;
+}
+
+.dropdown-content a {
+    display: block;
+
+    padding: 13px 18px;
+
+    color: #333;
+    text-decoration: none;
+
+    transition: .25s;
+}
+
+.dropdown-content a:hover {
+    background: #17a2b8;
+    color: white;
+}
+
+.user-dropdown:hover .dropdown-content {
+    display: block;
+}
+
+/*MENU*/
 
 nav {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 50px;
+
+    gap: 45px;
 }
 
 .user-menu {
     display: flex;
     align-items: center;
-    justify-content: center;
-    margin-left: 15px;
+    margin-left: 10px;
 }
 
 /* ========================= ẩn thông báo translate ============================= */

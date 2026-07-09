@@ -71,9 +71,7 @@ if (session_status() == PHP_SESSION_NONE) {
     </header>
 
     <nav>
-
         <a href="/tourism_association/index.php">Trang chủ</a>
-
         <a href="/tourism_association/menu/news.php">
             Tin tức
         </a>
@@ -105,27 +103,27 @@ if (session_status() == PHP_SESSION_NONE) {
 
             $uid = (int)$_SESSION['user_id'];
 
-            /* Đổi tên biến để không ghi đè lên $sql và $result của các trang khác */
             $headerSql = "SELECT avatar FROM users WHERE id = $uid";
             $headerResult = mysqli_query($conn, $headerSql);
             $headerUser = mysqli_fetch_assoc($headerResult);
             ?>
 
+            <!-- AVATAR -->
             <div class="user-dropdown">
 
                 <button class="user-btn">
 
-                    <?php if (!empty($headerUser['avatar'])): ?>
+                    <?php if (!empty($headerUser['avatar'])) { ?>
 
                         <img
                             src="/tourism_association/uploads/avatars/<?php echo $headerUser['avatar']; ?>"
                             class="header-avatar">
 
-                    <?php else: ?>
+                    <?php } else { ?>
 
                         <span class="header-avatar-icon">👤</span>
 
-                    <?php endif; ?>
+                    <?php } ?>
 
                     <?php echo $_SESSION['username']; ?> ▼
 
@@ -136,6 +134,20 @@ if (session_status() == PHP_SESSION_NONE) {
                     <a href="/tourism_association/login/profile.php">
                         Thông tin cá nhân
                     </a>
+
+                    <?php if ($_SESSION['role'] == 'admin') { ?>
+
+                        <a href="/tourism_association/admin/dashboard.php">
+                            Dashboard
+                        </a>
+
+                    <?php } elseif ($_SESSION['role'] == 'member') { ?>
+
+                        <a href="/tourism_association/admin/my_business.php">
+                            Quản lý doanh nghiệp
+                        </a>
+
+                    <?php } ?>
 
                     <a href="/tourism_association/login/logout.php">
                         Đăng xuất

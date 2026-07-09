@@ -497,35 +497,35 @@ $result = mysqli_query($conn, $sql);
     }
 
     /*PAGINATION=*/
-    .pagination{
-    margin:50px 0;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    gap:10px;
-    flex-wrap:wrap;
-}
+    .pagination {
+        margin: 50px 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
 
-.pagination a{
-    text-decoration:none;
-    padding:10px 16px;
-    background:#fff;
-    color:#17a2b8;
-    border:1px solid #17a2b8;
-    border-radius:8px;
-    font-weight:600;
-    transition:.3s;
-}
+    .pagination a {
+        text-decoration: none;
+        padding: 10px 16px;
+        background: #fff;
+        color: #17a2b8;
+        border: 1px solid #17a2b8;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: .3s;
+    }
 
-.pagination a:hover{
-    background:#17a2b8;
-    color:#fff;
-}
+    .pagination a:hover {
+        background: #17a2b8;
+        color: #fff;
+    }
 
-.pagination a.active{
-    background:#17a2b8;
-    color:#fff;
-}
+    .pagination a.active {
+        background: #17a2b8;
+        color: #fff;
+    }
 </style>
 
 </head>
@@ -669,66 +669,40 @@ $result = mysqli_query($conn, $sql);
                 Chưa có hội viên nào.
             </div>
         <?php } ?>
-<?php if ($totalPages > 1) { ?>
+        <?php if ($totalPages > 1) { ?>
 
-    <div class="pagination">
+            <div class="pagination">
 
-        <!-- Trang trước -->
-        <?php if ($page > 1) { ?>
-            <a href="?type=<?= $type ?>&page=<?= $page - 1 ?>">
-                ← Trang trước
-            </a>
+                <!-- Trang trước -->
+                <?php if ($page > 1) { ?>
+                    <a href="?type=<?= $type ?>&page=<?= $page - 1 ?>">
+                        ← Trang trước
+                    </a>
+                <?php } ?>
+
+                <!-- Danh sách số trang -->
+                <?php for ($i = 1; $i <= $totalPages; $i++) { ?>
+
+                    <a
+                        href="?type=<?= $type ?>&page=<?= $i ?>"
+                        class="<?= ($page == $i) ? 'active' : '' ?>">
+
+                        <?= $i ?>
+
+                    </a>
+
+                <?php } ?>
+
+                <!-- Trang sau -->
+                <?php if ($page < $totalPages) { ?>
+                    <a href="?type=<?= $type ?>&page=<?= $page + 1 ?>">
+                        Trang sau →
+                    </a>
+                <?php } ?>
+
+            </div>
+
         <?php } ?>
-
-        <!-- Danh sách số trang -->
-        <?php for ($i = 1; $i <= $totalPages; $i++) { ?>
-
-            <a
-                href="?type=<?= $type ?>&page=<?= $i ?>"
-                class="<?= ($page == $i) ? 'active' : '' ?>">
-
-                <?= $i ?>
-
-            </a>
-
-        <?php } ?>
-
-        <!-- Trang sau -->
-        <?php if ($page < $totalPages) { ?>
-            <a href="?type=<?= $type ?>&page=<?= $page + 1 ?>">
-                Trang sau →
-            </a>
-        <?php } ?>
-
-    </div>
-
-<?php } ?>
-
-        <div class="footer-buttons">
-            <a
-                href="../../index.php"
-                class="home">
-                🏠 Trang chủ
-            </a>
-
-            <?php if ($role == "member") { ?>
-                <a
-                    href="my_business.php"
-                    class="business">
-                    🏢 Quản lý doanh nghiệp của tôi
-                </a>
-
-            <?php } ?>
-
-            <?php if ($role == "admin") { ?>
-                <a
-                    href="../dashboard.php"
-                    class="dashboard">
-                    📊 Dashboard
-                </a>
-            <?php } ?>
-        </div>
-
     </div>
     <?php include '../../header/footer.php'; ?>
     <?php include '../../uploads/translate.php'; ?>
