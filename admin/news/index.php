@@ -11,10 +11,6 @@ $result = mysqli_query(
 
 ?>
 
-<!DOCTYPE html>
-<html>
-
-<head>
     <meta charset="UTF-8">
     <title>Quản lý Tin tức</title>
 
@@ -119,9 +115,6 @@ $result = mysqli_query(
             white-space: nowrap;
         }
     </style>
-</head>
-
-<body>
     <div class="container">
         <h2>📰 Quản lý Tin tức</h2>
 
@@ -220,5 +213,3 @@ $result = mysqli_query(
             <?php } ?>
         </table>
     </div>
-</body>
-</html>

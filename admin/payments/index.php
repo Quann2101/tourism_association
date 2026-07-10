@@ -18,12 +18,9 @@ $result = mysqli_query($conn,$sql);
 
 ?>
 
-<!DOCTYPE html>
-<html>
-<head>
+
 <title>Quản lý phí hội viên</title>
-</head>
-<body>
+
 
 <h2>Danh sách thanh toán</h2>
 
@@ -86,5 +83,3 @@ Xóa
 
 </table>
 
-</body>
-</html>

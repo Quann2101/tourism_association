@@ -29,10 +29,6 @@ if (isset($_GET['keyword'])) {
 $result = mysqli_query($conn, $sql);
 ?>
 
-<!DOCTYPE html>
-<html>
-
-<head>
     <meta charset="UTF-8">
     <title>Quản lý Khu vui chơi</title>
     <style>
@@ -319,9 +315,7 @@ $result = mysqli_query($conn, $sql);
             top: 0 !important;
         }
     </style>
-</head>
 
-<body>
     <div class="container">
         <div class="top-bar">
             <h2>🎡 Quản lý Khu vui chơi</h2>
@@ -432,6 +426,3 @@ $result = mysqli_query($conn, $sql);
         </table>
     </div>
     <?php include '../../../uploads/translate.php'; ?>
-</body>
-
-</html>

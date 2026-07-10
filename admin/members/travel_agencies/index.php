@@ -22,10 +22,6 @@ if (isset($_GET['keyword'])) {
 }
 ?>
 
-<!DOCTYPE html>
-<html>
-
-<head>
     <meta charset="UTF-8">
     <title>Quản lý Lữ hành</title>
     <style>
@@ -355,9 +351,7 @@ if (isset($_GET['keyword'])) {
             display: none !important;
         }
     </style>
-</head>
 
-<body>
     <div class="container">
         <div class="top-bar">
 
@@ -488,6 +482,3 @@ if (isset($_GET['keyword'])) {
         </table>
     </div>
     <?php include '../../../uploads/translate.php'; ?>
-</body>
-
-</html>

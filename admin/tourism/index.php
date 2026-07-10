@@ -8,10 +8,7 @@ $result = mysqli_query(
 );
 ?>
 
-<!DOCTYPE html>
-<html lang="vi">
 
-<head>
     <meta charset="UTF-8">
     <title>Quản lý Điểm đến Du lịch</title>
 
@@ -140,9 +137,6 @@ $result = mysqli_query(
         }
     </style>
 
-</head>
-
-<body>
 
     <div class="container">
 
@@ -254,5 +248,3 @@ $result = mysqli_query(
             </table>
         </div>
     </div>
-</body>
-</html>
