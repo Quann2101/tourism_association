@@ -113,16 +113,12 @@ if (isset($_POST['submit'])) {
 
     mysqli_query($conn, $sql);
 
-    if ($_SESSION['role'] == "admin") {
+    if ($_SESSION['role'] == 'admin') {
 
-        echo "<script>
-        window.location='index.php';
-    </script>";
+        header("Location: index.php");
     } else {
 
-        echo "<script>
-        window.location='my_attraction.php?action=update';
-    </script>";
+        header("Location: my_attraction.php");
     }
 
     exit();

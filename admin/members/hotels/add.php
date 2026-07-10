@@ -88,7 +88,13 @@ if (isset($_POST['submit'])) {
         )
     ");
 
-    header("Location: my_hotel.php");
+    if ($_SESSION['role'] == 'admin') {
+
+        header("Location: index.php");
+    } else {
+
+        header("Location: my_hotel.php");
+    }
     exit();
 }
 ?>

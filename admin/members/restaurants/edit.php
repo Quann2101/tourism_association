@@ -223,7 +223,7 @@ if (isset($_POST['submit'])) {
         status='$status'
         WHERE restaurant_id=$id"
     );
-
+    
     if ($_SESSION['role'] == "admin") {
         header("Location:index.php");
     } else {

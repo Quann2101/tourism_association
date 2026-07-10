@@ -13,25 +13,23 @@ if (session_status() == PHP_SESSION_NONE) {
 
     <link rel="stylesheet" href="/tourism_association/styles.css">
 
-    <link
-        rel="stylesheet"
+    <link rel="stylesheet"
         href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css" />
 </head>
 
 <body>
 
     <header>
+
         <div class="header-container">
 
             <div class="logo">
-                <img src="https://travelviet.net/cdn-cgi/image/width=52,quality=80,metadata=none,height=50,fit=cover,format=auto/https://images.travelviet.net/vietnam/upload_s3/6002/logo-new-mobi-1775468413.webp" alt="">
+                <img src="https://travelviet.net/cdn-cgi/image/width=52,quality=80,metadata=none,height=50,fit=cover,format=auto/https://images.travelviet.net/vietnam/upload_s3/6002/logo-new-mobi-1775468413.webp">
             </div>
 
             <div class="header-content">
                 <h1>HIỆP HỘI DU LỊCH PHÚ THỌ</h1>
-                <p>
-                    Hệ thống quản lý hội viên và hoạt động du lịch
-                </p>
+                <p>Hệ thống quản lý hội viên và hoạt động du lịch</p>
             </div>
 
             <div class="language-switcher" onclick="toggleLangMenu()">
@@ -65,13 +63,17 @@ if (session_status() == PHP_SESSION_NONE) {
                     </a>
 
                 </div>
+
             </div>
 
         </div>
+
     </header>
 
     <nav>
+
         <a href="/tourism_association/index.php">Trang chủ</a>
+
         <a href="/tourism_association/menu/news.php">
             Tin tức
         </a>
@@ -99,16 +101,70 @@ if (session_status() == PHP_SESSION_NONE) {
         <?php if (isset($_SESSION['user_id'])): ?>
 
             <?php
+
             require_once __DIR__ . '/../config/database.php';
 
             $uid = (int)$_SESSION['user_id'];
 
-            $headerSql = "SELECT avatar FROM users WHERE id = $uid";
-            $headerResult = mysqli_query($conn, $headerSql);
-            $headerUser = mysqli_fetch_assoc($headerResult);
+            $headerUser = mysqli_fetch_assoc(
+                mysqli_query(
+                    $conn,
+                    "SELECT avatar
+        FROM users
+        WHERE id=$uid"
+                )
+            );
+
+            /* LINK QUẢN LÝ DOANH NGHIỆP */
+
+            $memberLink = "/tourism_association/admin/my_business.php";
+
+            if ($_SESSION['role'] == "member") {
+
+                $request = mysqli_fetch_assoc(
+                    mysqli_query(
+                        $conn,
+                        "SELECT member_type
+            FROM member_requests
+            WHERE user_id=$uid
+            AND status='approved'
+            LIMIT 1"
+                    )
+                );
+
+                if ($request) {
+
+                    switch (strtolower(trim($request['member_type']))) {
+
+                        case "khách sạn":
+                        case "hotel":
+
+                            $memberLink = "/tourism_association/admin/members/hotels/my_hotel.php";
+                            break;
+
+                        case "nhà hàng":
+                        case "restaurant":
+
+                            $memberLink = "/tourism_association/admin/members/restaurants/my_restaurant.php";
+                            break;
+
+                        case "lữ hành":
+                        case "agency":
+
+                            $memberLink = "/tourism_association/admin/members/travel_agencies/my_agency.php";
+                            break;
+
+                        case "khu vui chơi":
+                        case "attraction":
+
+                            $memberLink = "/tourism_association/admin/members/attractions/my_attraction.php";
+                            break;
+                    }
+                }
+            }
+
             ?>
 
-            <!-- AVATAR -->
             <div class="user-dropdown">
 
                 <button class="user-btn">
@@ -135,15 +191,15 @@ if (session_status() == PHP_SESSION_NONE) {
                         Thông tin cá nhân
                     </a>
 
-                    <?php if ($_SESSION['role'] == 'admin') { ?>
+                    <?php if ($_SESSION['role'] == "admin") { ?>
 
                         <a href="/tourism_association/admin/dashboard.php">
                             Dashboard
                         </a>
 
-                    <?php } elseif ($_SESSION['role'] == 'member') { ?>
+                    <?php } elseif ($_SESSION['role'] == "member") { ?>
 
-                        <a href="/tourism_association/admin/my_business.php">
+                        <a href="<?= $memberLink ?>">
                             Quản lý doanh nghiệp
                         </a>
 
@@ -172,10 +228,8 @@ if (session_status() == PHP_SESSION_NONE) {
     <script>
         function googleTranslateElementInit() {
             new google.translate.TranslateElement({
-                    pageLanguage: 'vi'
-                },
-                'google_translate_element'
-            );
+                pageLanguage: 'vi'
+            }, 'google_translate_element');
         }
 
         function doGTranslate(langPair) {
@@ -205,9 +259,7 @@ if (session_status() == PHP_SESSION_NONE) {
     <script>
         function toggleLangMenu() {
 
-            document
-                .getElementById("langMenu")
-                .classList.toggle("show");
+            document.getElementById("langMenu").classList.toggle("show");
 
         }
 
@@ -215,16 +267,12 @@ if (session_status() == PHP_SESSION_NONE) {
 
             if (!e.target.closest(".language-switcher")) {
 
-                document
-                    .getElementById("langMenu")
-                    .classList.remove("show");
+                document.getElementById("langMenu").classList.remove("show");
 
             }
 
         });
-    </script>
 
-    <script>
         function resetTranslate() {
 
             document.cookie = "googtrans=/vi/vi;path=/";

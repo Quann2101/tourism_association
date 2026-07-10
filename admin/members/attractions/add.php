@@ -87,18 +87,13 @@ if (isset($_POST['submit'])) {
         )
     ");
 
-    if ($_SESSION['role'] == "admin") {
+    if ($_SESSION['role'] == 'admin') {
 
-        echo "<script>
-    window.location='index.php';
-    </script>";
+        header("Location: index.php");
     } else {
 
-        echo "<script>
-    window.location='my_attraction.php';
-    </script>";
+        header("Location: my_attraction.php");
     }
-
     exit();
 }
 ?>

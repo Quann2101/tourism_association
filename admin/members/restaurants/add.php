@@ -1,11 +1,6 @@
 <?php
-
 session_start();
-
-if (!isset($_SESSION['username'])) {
-    header("Location: ../../../login.php");
-    exit();
-}
+require_once '../../../config/database.php';
 
 if (
     !isset($_SESSION['user_id']) ||
@@ -18,65 +13,68 @@ if (
     exit();
 }
 
-require_once '../../../config/database.php';
-if (isset($_POST['submit']))
-
-    $user_id = $_SESSION['user_id'];
-
-$restaurant_name = $_POST['restaurant_name'];
-$address = $_POST['address'];
-$phone = $_POST['phone'];
-$email = $_POST['email'];
-$website = $_POST['website'];
-$cuisine_type = $_POST['cuisine_type'];
-$capacity = $_POST['capacity'];
-$opening_hours = $_POST['opening_hours'];
-$closing_hours = $_POST['closing_hours'];
-$average_price = $_POST['average_price'];
-$status = $_POST['status'];
-
-/* Upload ảnh */
-
-$image = "";
-
 if (isset($_POST['submit'])) {
-    $user_id = $_SESSION['user_id'];
-    $map_link = $_POST['map_link'];
-    $restaurant_name = $_POST['restaurant_name'];
-    $address = $_POST['address'];
-    $phone = $_POST['phone'];
-    $email = $_POST['email'];
-    $cuisine_type = $_POST['cuisine_type'];
-    $capacity = $_POST['capacity'];
-    $menu = $_POST['menu'];
-    $set_menu = $_POST['set_menu'];
-    $deposit_policy = $_POST['deposit_policy'];
-    $cancellation_policy = $_POST['cancellation_policy'];
-    $status = $_POST['status'];
 
-    // Upload ảnh
+    $user_id = $_SESSION['user_id'];
+
+    $restaurant_name = mysqli_real_escape_string($conn, $_POST['restaurant_name']);
+    $address = mysqli_real_escape_string($conn, $_POST['address']);
+    $phone = mysqli_real_escape_string($conn, $_POST['phone']);
+    $email = mysqli_real_escape_string($conn, $_POST['email']);
+    $map_link = mysqli_real_escape_string($conn, $_POST['map_link']);
+    $cuisine_type = mysqli_real_escape_string($conn, $_POST['cuisine_type']);
+    $capacity = (int)$_POST['capacity'];
+    $menu = mysqli_real_escape_string($conn, $_POST['menu']);
+    $set_menu = mysqli_real_escape_string($conn, $_POST['set_menu']);
+    $deposit_policy = mysqli_real_escape_string($conn, $_POST['deposit_policy']);
+    $cancellation_policy = mysqli_real_escape_string($conn, $_POST['cancellation_policy']);
+    $status = mysqli_real_escape_string($conn, $_POST['status']);
+
+    /* Upload ảnh */
+
     $image = "";
 
-    if (!empty($_FILES['image']['name'])) {
+    if (
+        isset($_FILES['image']) &&
+        $_FILES['image']['error'] == 0
+    ) {
 
         $folder = "../../../uploads/restaurants/";
 
-        if (!is_dir($folder)) {
+        if (!file_exists($folder)) {
             mkdir($folder, 0777, true);
         }
 
-        $filename = time() . "_" . basename($_FILES['image']['name']);
-
-        move_uploaded_file(
-            $_FILES['image']['tmp_name'],
-            $folder . $filename
+        $ext = strtolower(
+            pathinfo(
+                $_FILES['image']['name'],
+                PATHINFO_EXTENSION
+            )
         );
 
-        $image = "uploads/restaurants/" . $filename;
+        $allow = ['jpg', 'jpeg', 'png', 'gif', 'webp'];
+
+        if (in_array($ext, $allow)) {
+
+            $filename =
+                "restaurant_" .
+                time() .
+                rand(1000, 9999) .
+                "." .
+                $ext;
+
+            move_uploaded_file(
+                $_FILES['image']['tmp_name'],
+                $folder . $filename
+            );
+
+            $image = "uploads/restaurants/" . $filename;
+        }
     }
 
-    mysqli_query($conn, "
-        INSERT INTO restaurants(
+    mysqli_query(
+        $conn,
+        "INSERT INTO restaurants(
             user_id,
             image,
             map_link,
@@ -95,6 +93,7 @@ if (isset($_POST['submit'])) {
         VALUES(
             '$user_id',
             '$image',
+            '$map_link',
             '$restaurant_name',
             '$address',
             '$phone',
@@ -105,12 +104,18 @@ if (isset($_POST['submit'])) {
             '$set_menu',
             '$deposit_policy',
             '$cancellation_policy',
-            '$status',
-            '$map_link'
-        )
-    ");
+            '$status'
+        )"
+    );
 
-    header("Location: my_restaurant.php");
+    if ($_SESSION['role'] == 'admin') {
+
+        header("Location: /tourism_association/admin/members/restaurants/index.php");
+    } else {
+
+        header("Location: /tourism_association/admin/members/restaurants/my_restaurant.php");
+    }
+
     exit();
 }
 ?>
