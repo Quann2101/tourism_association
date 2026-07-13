@@ -40,10 +40,15 @@ if (isset($_POST['submit'])) {
     $email         = $_POST['email'];
     $star_rating   = $_POST['star_rating'];
     $total_rooms   = $_POST['total_rooms'];
-    $min_price     = $_POST['min_price'];
-    $max_price     = $_POST['max_price'];
     $status        = $_POST['status'];
     $hotel_type    = $_POST['hotel_type'];
+    $member_price = $_POST['member_price'];
+
+$show_member_price =
+isset($_POST['show_member_price']) ? 1 : 0;
+
+$show_phone =
+isset($_POST['show_phone']) ? 1 : 0;
 
     // Giữ ảnh cũ
     $image = $row['image'];
@@ -221,7 +226,7 @@ if (isset($_POST['submit'])) {
                 <input
                     type="text"
                     name="hotel_name"
-                    value="<?= $row['hotel_name'] ?>"
+                    value="<?= htmlspecialchars($row['hotel_name']) ?>"
                     required>
             </div>
 
@@ -230,7 +235,7 @@ if (isset($_POST['submit'])) {
                 <input
                     type="text"
                     name="address"
-                    value="<?= $row['address'] ?>">
+                    value="<?= htmlspecialchars($row['address']) ?>">
             </div>
 
             <div class="form-group">
@@ -240,29 +245,50 @@ if (isset($_POST['submit'])) {
                     rows="4"><?= htmlspecialchars($row['map_link']) ?></textarea>
             </div>
 
+            <!-- SỐ ĐIỆN THOẠI -->
+
             <div class="form-group">
                 <label>Số điện thoại</label>
                 <input
                     type="text"
                     name="phone"
-                    value="<?= $row['phone'] ?>">
+                    value="<?= htmlspecialchars($row['phone']) ?>">
             </div>
+
+            <div class="form-group">
+                <label>
+                    <input
+                        type="checkbox"
+                        name="show_phone"
+                        value="1"
+                        <?= !empty($row['show_phone']) ? "checked" : "" ?>>
+
+                    Hiển thị số điện thoại cho mọi người
+                </label>
+            </div>
+
+            <!-- EMAIL -->
 
             <div class="form-group">
                 <label>Email</label>
                 <input
                     type="email"
                     name="email"
-                    value="<?= $row['email'] ?>">
+                    value="<?= htmlspecialchars($row['email']) ?>">
             </div>
+
+            <!-- ẢNH -->
 
             <div class="form-group">
                 <label>Ảnh khách sạn</label>
 
                 <?php if (!empty($row['image'])) { ?>
-                    <img src="../../../<?= $row['image'] ?>"
+
+                    <img
+                        src="../../../<?= $row['image'] ?>"
                         width="200"
                         style="display:block;margin-bottom:10px;border-radius:10px;">
+
                 <?php } ?>
 
                 <input
@@ -271,8 +297,11 @@ if (isset($_POST['submit'])) {
                     accept="image/*">
             </div>
 
+            <!-- SỐ SAO -->
+
             <div class="form-group">
                 <label>Số sao</label>
+
                 <input
                     type="number"
                     name="star_rating"
@@ -280,54 +309,80 @@ if (isset($_POST['submit'])) {
                     max="5"
                     value="<?= $row['star_rating'] ?>">
             </div>
+
+            <!-- LOẠI HÌNH -->
             <div class="form-group">
+
                 <label>Loại hình</label>
+
                 <select name="hotel_type">
 
-                    <option value="Khách sạn"
+                    <option
+                        value="Khách sạn"
                         <?= ($row['hotel_type'] == "Khách sạn") ? "selected" : "" ?>>
                         Khách sạn
                     </option>
 
-                    <option value="Homestay"
+                    <option
+                        value="Homestay"
                         <?= ($row['hotel_type'] == "Homestay") ? "selected" : "" ?>>
                         Homestay
                     </option>
 
-                    <option value="Village"
+                    <option
+                        value="Village"
                         <?= ($row['hotel_type'] == "Village") ? "selected" : "" ?>>
                         Village
                     </option>
+
                 </select>
+
             </div>
 
+            <!-- TỔNG PHÒNG -->
             <div class="form-group">
+
                 <label>Tổng số phòng</label>
+
                 <input
                     type="number"
                     name="total_rooms"
                     value="<?= $row['total_rooms'] ?>">
+
             </div>
 
             <div class="form-group">
-                <label>Giá thấp nhất (VNĐ)</label>
+                <label>Giá ưu đãi hội viên (VNĐ)</label>
+
                 <input
                     type="number"
-                    name="min_price"
-                    value="<?= $row['min_price'] ?>">
+                    name="member_price"
+                    value="<?= $row['member_price'] ?>">
             </div>
 
             <div class="form-group">
-                <label>Giá cao nhất (VNĐ)</label>
-                <input
-                    type="number"
-                    name="max_price"
-                    value="<?= $row['max_price'] ?>">
+
+                <label>
+
+                    <input
+                        type="checkbox"
+                        name="show_member_price"
+                        value="1"
+                        <?= $row['show_member_price'] ? "checked" : "" ?>>
+
+                    Công khai giá ưu đãi hội viên
+
+                </label>
+
             </div>
 
+            <!-- TRẠNG THÁI -->
             <div class="form-group">
+
                 <label>Trạng thái</label>
+
                 <select name="status">
+
                     <option
                         value="Hoạt động"
                         <?= ($row['status'] == "Hoạt động") ? "selected" : "" ?>>
@@ -339,26 +394,39 @@ if (isset($_POST['submit'])) {
                         <?= ($row['status'] == "Tạm ngưng") ? "selected" : "" ?>>
                         Tạm ngưng
                     </option>
+
                 </select>
+
             </div>
 
+            <!-- NÚT -->
             <div class="button-group">
+
                 <button
                     type="submit"
                     name="submit"
                     class="btn-save">
+
                     💾 Cập nhật
+
                 </button>
+
                 <?php
                 $back = ($_SESSION['role'] == "admin")
                     ? "index.php"
                     : "../my_business.php";
                 ?>
 
-                <a href="<?= $back ?>" class="btn-back">
+                <a
+                    href="<?= $back ?>"
+                    class="btn-back">
+
                     ← Quay lại
+
                 </a>
+
             </div>
+
         </form>
     </div>
     <?php include '../../../uploads/translate.php'; ?>

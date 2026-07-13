@@ -49,7 +49,6 @@ LIMIT 1"
 );
 
 $first_id = $first['hotel_id'] ?? 0;
-
 ?>
 
 <!DOCTYPE html>
@@ -260,16 +259,15 @@ $first_id = $first['hotel_id'] ?? 0;
 </head>
 
 <body>
-
     <div class="sidebar">
-
         <h2>HỘI VIÊN</h2>
 
-        <a href="../index.php">
+        <a href="javascript:void(0)" onclick="showHome()">
             🏠 Trang chủ
         </a>
 
-        <!-- Cập nhật thông tin -->
+        <!-- ================= CẬP NHẬT THÔNG TIN ================= -->
+
         <a href="javascript:void(0);" id="updateBtn">
             📝 Cập nhật thông tin ▼
         </a>
@@ -277,20 +275,21 @@ $first_id = $first['hotel_id'] ?? 0;
         <div id="updateMenu" style="display:none;">
 
             <a href="javascript:void(0)"
-                onclick="openPage('rooms/index.php','🛏️ Cập nhật thông tin phòng')"
+                onclick="openPage('edit.php?id=<?= $first_id ?>','🏨 Cập nhật thông tin khách sạn')"
                 class="sub-item">
-                🛏️ Cập nhật thông tin phòng
+                🏨 Thông tin khách sạn
             </a>
 
             <a href="javascript:void(0)"
-                onclick="openPage('room_images/index.php','🖼️ Cập nhật ảnh phòng')"
+                onclick="openPage('rooms/index.php','🛏️ Cập nhật thông tin phòng')"
                 class="sub-item">
-                🖼️ Cập nhật ảnh phòng
+                🛏️ Quản lý phòng
             </a>
 
         </div>
 
-        <!-- Thông tin sản phẩm -->
+        <!-- ================= THÔNG TIN SẢN PHẨM ================= -->
+
         <a href="javascript:void(0);" id="productBtn">
             🏨 Thông tin sản phẩm ▼
         </a>
@@ -298,26 +297,28 @@ $first_id = $first['hotel_id'] ?? 0;
         <div id="productMenu" style="display:none;">
 
             <a href="javascript:void(0)"
-                onclick="openPage('view_rooms.php?id=<?= $first_id ?>','🛏️ Thông tin phòng')"
+                onclick="openPage('view.php?id=<?= $first_id ?>','🏨 Thông tin khách sạn')"
                 class="sub-item">
-                🛏️ Thông tin phòng
+                🏨 Thông tin khách sạn
             </a>
 
             <a href="javascript:void(0)"
-                onclick="openPage('view_images.php?id=<?= $first_id ?>','🖼️ Ảnh phòng')"
+                onclick="openPage('rooms/list.php','🛏️ Danh sách phòng')"
                 class="sub-item">
-                🖼️ Ảnh phòng
+                🛏️ Danh sách phòng
             </a>
 
         </div>
+
+        <hr style="margin:18px 0;border:none;border-top:1px solid rgba(255,255,255,.2);">
 
         <a href="/tourism_association/login/logout.php">
             🚪 Đăng xuất
         </a>
 
     </div>
-    <div class="content">
 
+    <div class="content">
         <div id="tab-bar">
             <div class="tab active" id="homeTab">
                 Trang chủ
@@ -326,331 +327,319 @@ $first_id = $first['hotel_id'] ?? 0;
 
         <div id="main-content">
 
+            <!-- Trang chủ -->
             <div id="home-content">
 
                 <div class="main">
-                    <iframe
-                        id="page-frame"
-                        style="display:none;width:100%;height:calc(100vh - 50px);border:none;">
-                    </iframe>
-                    </iframe>
 
-                </div>
+                    <div class="top-box">
+                        <form method="GET">
+                            <div class="search-group">
 
-            </div>
+                                <input
+                                    type="text"
+                                    name="keyword"
+                                    placeholder="Tìm khách sạn..."
+                                    value="<?= htmlspecialchars($keyword) ?>">
 
-            <div class="main">
+                                <button class="btn btn-search" type="submit">
+                                    Tìm kiếm
+                                </button>
 
-                <div class="top-box">
+                                <a href="add.php" class="btn btn-add">
+                                    + Thêm
+                                </a>
 
-                    <form method="GET">
+                                <button
+                                    type="button"
+                                    class="btn btn-edit"
+                                    onclick="editHotel()">
+                                    Sửa
+                                </button>
 
-                        <div class="search-group">
+                                <button
+                                    type="button"
+                                    class="btn btn-delete"
+                                    onclick="deleteHotel()">
+                                    Xóa
+                                </button>
 
-                            <input
-                                type="text"
-                                name="keyword"
-                                placeholder="Tìm khách sạn..."
-                                value="<?= htmlspecialchars($keyword) ?>">
+                                <a
+                                    href="my_hotel.php"
+                                    class="btn btn-refresh">
+                                    Làm mới
+                                </a>
 
-                            <button
-                                class="btn btn-search"
-                                type="submit">
+                            </div>
+                        </form>
+                    </div>
 
-                                Tìm kiếm
-
-                            </button>
-
-                            <a
-                                href="add.php"
-                                class="btn btn-add">
-
-                                + Thêm
-
-                            </a>
-
-                            <a
-                                href="edit.php?id=<?= $first_id ?>"
-                                class="btn btn-edit">
-
-                                Sửa
-
-                            </a>
-
-                            <a
-                                href="delete.php?id=<?= $first_id ?>"
-                                class="btn btn-delete"
-                                onclick="return confirm('Bạn chắc chắn muốn xóa?')">
-
-                                Xóa
-
-                            </a>
-
-                            <a
-                                href="my_hotel.php"
-                                class="btn btn-refresh">
-
-                                Làm mới
-
-                            </a>
-
-                        </div>
-
-                    </form>
-
-                </div>
-
-                <div class="table-box">
-
-                    <table>
-
-                        <tr>
-
-                            <th>ID</th>
-                            <th>Tên</th>
-                            <th>Ảnh</th>
-                            <th>Số sao</th>
-                            <th>Số phòng</th>
-                            <th>Giá thấp</th>
-                            <th>Giá cao</th>
-                            <th>Trạng thái</th>
-                            <th>Xem</th>
-
-                        </tr>
-
-                        <?php while ($row = mysqli_fetch_assoc($result)) { ?>
-
+                    <div class="table-box">
+                        <table>
                             <tr>
+                                <th width="40">
+                                    <input type="checkbox" id="checkAll">
+                                </th>
 
-                                <td>
-                                    <?= $row['hotel_id'] ?>
-                                </td>
-
-                                <td>
-
-                                    <a href="view.php?id=<?= $row['hotel_id'] ?>">
-
-                                        <?= htmlspecialchars($row['hotel_name']) ?>
-
-                                    </a>
-
-                                </td>
-
-                                <td>
-
-                                    <?php
-
-                                    if (!empty($row['image'])) {
-
-                                        $image = "../../../" . $row['image'];
-                                    } else {
-
-                                        $image = "../../../assets/images/hotels/default.jpg";
-                                    }
-
-                                    ?>
-
-                                    <img src="<?= $image ?>">
-
-                                </td>
-
-                                <td>
-
-                                    ⭐ <?= $row['star_rating'] ?>
-
-                                </td>
-
-                                <td>
-
-                                    <?= $row['total_rooms'] ?>
-
-                                </td>
-
-                                <td>
-
-                                    <?= number_format($row['min_price']) ?> VNĐ
-
-                                </td>
-
-                                <td>
-
-                                    <?= number_format($row['max_price']) ?> VNĐ
-
-                                </td>
-
-                                <td>
-
-                                    <span class="status">
-
-                                        <?= $row['status'] ?>
-
-                                    </span>
-
-                                </td>
-
-                                <td>
-
-                                    <a
-                                        class="btn-view"
-                                        href="view.php?id=<?= $row['hotel_id'] ?>">
-
-                                        Xem chi tiết
-
-                                    </a>
-
-                                </td>
-
+                                <th>ID</th>
+                                <th>Tên</th>
+                                <th>Ảnh</th>
+                                <th>Số sao</th>
+                                <th>Số phòng</th>
+                                <th>Giá thấp</th>
+                                <th>Giá cao</th>
+                                <th>Trạng thái</th>
+                                <th>Xem</th>
                             </tr>
 
-                        <?php } ?>
+                            <?php while ($row = mysqli_fetch_assoc($result)) { ?>
+                                <tr>
+                                    <td>
+                                        <input
+                                            type="checkbox"
+                                            class="hotel-check"
+                                            value="<?= $row['hotel_id'] ?>">
+                                    </td>
+                                    <td>
+                                        <?= $row['hotel_id'] ?>
+                                    </td>
 
-                    </table>
+                                    <td>
+                                        <a href="view.php?id=<?= $row['hotel_id'] ?>">
+                                            <?= htmlspecialchars($row['hotel_name']) ?>
+                                        </a>
+                                    </td>
 
+                                    <td>
+                                        <?php
+                                        if (!empty($row['image'])) {
+                                            $image = "../../../" . $row['image'];
+                                        } else {
+                                            $image = "../../../assets/images/hotels/default.jpg";
+                                        }
+                                        ?>
+
+                                        <img src="<?= $image ?>" alt="Ảnh khách sạn">
+                                    </td>
+
+                                    <td>
+                                        ⭐ <?= $row['star_rating'] ?>
+                                    </td>
+
+                                    <td>
+                                        <?= $row['total_rooms'] ?>
+                                    </td>
+
+                                    <td>
+                                        <?= number_format($row['min_price']) ?> VNĐ
+                                    </td>
+
+                                    <td>
+                                        <?= number_format($row['max_price']) ?> VNĐ
+                                    </td>
+
+                                    <td>
+                                        <span class="status">
+                                            <?= htmlspecialchars($row['status']) ?>
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <a class="btn-view" href="view.php?id=<?= $row['hotel_id'] ?>">
+                                            Xem chi tiết
+                                        </a>
+                                    </td>
+                                </tr>
+
+                            <?php } ?>
+
+                        </table>
+                    </div>
                 </div>
-
             </div>
-
-
         </div>
 
-    </div>
+        <!-- iframe mở các trang con -->
+        <iframe
+            id="page-frame"
+            style="
+        display:none;
+        width:100%;
+        height:calc(100vh - 42px);
+        border:none;
+        background:#fff;
+        border-radius:12px;">
+        </iframe>
 
-    <iframe
-        id="page-frame"
-        style="display:none;width:100%;height:calc(100vh - 50px);border:none;">
-    </iframe>
+        <?php include '../../../uploads/translate.php'; ?>
 
-    </div>
+        <script>
+            let openedTabs = {};
 
-    </div>
+            function openPage(page, title) {
+                document.getElementById("tab-bar").style.display = "flex";
 
-    <?php include '../../../uploads/translate.php'; ?>
+                let id = "tab_" + btoa(page);
 
-    <script>
-        let openedTabs = {};
+                if (openedTabs[id]) {
+                    activateTab(id, page);
+                    return;
+                }
 
-        function openPage(page, title) {
-            document.getElementById("tab-bar").style.display = "flex";
+                let tab = document.createElement("div");
 
-            let id = "tab_" + btoa(page);
+                tab.className = "tab";
 
-            if (openedTabs[id]) {
+                tab.id = id;
+
+                tab.innerHTML =
+                    title +
+                    '<span class="close"> ×</span>';
+
+                document.getElementById("tab-bar").appendChild(tab);
+
+                openedTabs[id] = page;
+
+                tab.onclick = function(e) {
+
+                    if (e.target.classList.contains("close")) {
+                        closeTab(id);
+                        return;
+                    }
+
+                    activateTab(id, page);
+
+                };
                 activateTab(id, page);
-                return;
+
             }
 
-            let tab = document.createElement("div");
+            function activateTab(id, page) {
 
-            tab.className = "tab";
+                document.querySelectorAll(".tab").forEach(tab => {
+                    tab.classList.remove("active");
+                });
 
-            tab.id = id;
+                document.getElementById(id).classList.add("active");
+                document.getElementById("home-content").style.display = "none";
+                const frame = document.getElementById("page-frame");
+                frame.src = page;
+                frame.style.display = "block";
+            }
 
-            tab.innerHTML =
-                title +
-                '<span class="close"> ×</span>';
+            function closeTab(id) {
+                delete openedTabs[id];
+                document.getElementById(id).remove();
+                let tabs = document.querySelectorAll("#tab-bar .tab");
+                if (tabs.length == 1) {
+                    showHome();
+                    return;
+                }
 
-            document.getElementById("tab-bar").appendChild(tab);
+                let last = tabs[tabs.length - 1];
 
-            openedTabs[id] = page;
+                activateTab(last.id, openedTabs[last.id]);
 
-            tab.onclick = function(e) {
+            }
 
-                if (e.target.classList.contains("close")) {
+            function showHome() {
+                document.querySelectorAll(".tab").forEach(tab => {
+                    tab.classList.remove("active");
+                });
+                document.getElementById("homeTab").classList.add("active");
+                document.getElementById("home-content").style.display = "block";
+                const frame = document.getElementById("page-frame");
+                frame.src = "";
+                frame.style.display = "none";
+            }
 
-                    closeTab(id);
+            document.getElementById("homeTab").onclick = showHome;
+        </script>
+        <script>
+            const updateBtn = document.getElementById("updateBtn");
+            const updateMenu = document.getElementById("updateMenu");
+
+            updateBtn.onclick = function() {
+
+                updateMenu.style.display =
+                    updateMenu.style.display == "block" ?
+                    "none" : "block";
+
+            };
+
+            const productBtn = document.getElementById("productBtn");
+            const productMenu = document.getElementById("productMenu");
+
+            productBtn.onclick = function() {
+
+                productMenu.style.display =
+                    productMenu.style.display == "block" ?
+                    "none" : "block";
+            };
+
+            function getSelectedHotels() {
+
+                let ids = [];
+
+                document.querySelectorAll(".hotel-check:checked")
+                    .forEach(function(item) {
+
+                        ids.push(item.value);
+
+                    });
+
+                return ids;
+            }
+
+            function editHotel() {
+
+                let ids = getSelectedHotels();
+
+                if (ids.length == 0) {
+
+                    alert("Vui lòng chọn khách sạn.");
 
                     return;
 
                 }
 
-                activateTab(id, page);
+                if (ids.length > 1) {
 
-            };
+                    alert("Chỉ được sửa một khách sạn.");
 
-            activateTab(id, page);
+                    return;
 
-        }
-
-        function activateTab(id, page) {
-
-            document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
-
-            document.getElementById(id).classList.add("active");
-
-            document.getElementById("home-content").style.display = "none";
-
-            let frame = document.getElementById("page-frame");
-
-            frame.style.display = "block";
-
-            frame.src = page;
-
-        }
-
-        function closeTab(id) {
-
-            delete openedTabs[id];
-
-            document.getElementById(id).remove();
-
-            let tabs = document.querySelectorAll("#tab-bar .tab");
-
-            if (tabs.length == 1) {
-
-                showHome();
-
-                return;
-
+                }
+                location.href = "edit.php?id=" + ids[0];
             }
 
-            let last = tabs[tabs.length - 1];
+            function deleteHotel() {
 
-            activateTab(last.id, openedTabs[last.id]);
+                let ids = getSelectedHotels();
 
-        }
+                if (ids.length == 0) {
 
-        function showHome() {
-            document.getElementById("tab-bar").style.display = "none";
+                    alert("Vui lòng chọn khách sạn.");
 
-            document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+                    return;
 
-            document.getElementById("homeTab").classList.add("active");
+                }
 
-            document.getElementById("home-content").style.display = "block";
+                if (!confirm("Bạn chắc chắn muốn xóa?")) {
 
-            let frame = document.getElementById("page-frame");
+                    return;
 
-            frame.style.display = "none";
+                }
+                location.href = "delete.php?ids=" + ids.join(",");
+            }
 
-            frame.src = "";
+            document.getElementById("checkAll").onchange = function() {
+                document.querySelectorAll(".hotel-check").forEach(item => {
+                    item.checked = this.checked;
+                });
 
-        }
-
-        document.getElementById("homeTab").onclick = showHome;
-    </script>
-    <script>
-        const updateBtn = document.getElementById("updateBtn");
-        const updateMenu = document.getElementById("updateMenu");
-
-        updateBtn.onclick = function() {
-
-            updateMenu.style.display =
-                updateMenu.style.display == "block" ?
-                "none" : "block";
-
-        };
-
-        const productBtn = document.getElementById("productBtn");
-        const productMenu = document.getElementById("productMenu");
-
-        productBtn.onclick = function() {
-
-            productMenu.style.display =
-                productMenu.style.display == "block" ?
-                "none" : "block";
-
-        };
-    </script>
+            };
+        </script>
 </body>
 
 </html>
