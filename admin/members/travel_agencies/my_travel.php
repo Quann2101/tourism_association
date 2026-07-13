@@ -233,6 +233,50 @@ $first_id = $first['agency_id'] ?? 0;
             border-radius: 30px;
 
         }
+
+        .sub-item {
+            display: block;
+            padding: 14px 20px 14px 45px !important;
+            background: #b8cbe8;
+            color: #333;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        .sub-item:hover {
+            background: #6f42c1;
+            color: #fff;
+        }
+
+        .content {
+            flex: 1;
+            margin-left: 260px;
+        }
+
+        #tab-bar {
+            height: 42px;
+            display: none;
+            background: #6f42c1;
+            overflow-x: auto;
+        }
+
+        .tab {
+            padding: 10px 18px;
+            color: #fff;
+            cursor: pointer;
+            border-right: 1px solid rgba(255, 255, 255, .2);
+        }
+
+        .tab.active {
+            background: #fff;
+            color: #000;
+        }
+
+        .close {
+            color: red;
+            margin-left: 8px;
+            cursor: pointer;
+        }
     </style>
 </head>
 
@@ -248,182 +292,348 @@ $first_id = $first['agency_id'] ?? 0;
             🏠 Trang chủ
         </a>
 
-        <a href="edit.php?id=<?= $first_id ?>">
-            📝 Cập nhật thông tin
+        <!-- Cập nhật thông tin -->
+        <a href="javascript:void(0);" id="updateBtn">
+            📝 Cập nhật thông tin ▼
         </a>
 
-        <a href="view.php?id=<?= $first_id ?>">
-            🚌 Thông tin sản phẩm
+        <div id="updateMenu" style="display:none;">
+
+            <a href="javascript:void(0);"
+                onclick="openPage('edit.php?id=<?= $first_id ?>','🏢 Thông tin công ty')"
+                class="sub-item">
+
+                🏢 Thông tin công ty
+
+            </a>
+
+            <a href="javascript:void(0);"
+                onclick="openPage('edit_tour.php?id=<?= $first_id ?>','🚌 Thông tin tour')"
+                class="sub-item">
+
+                🚌 Thông tin tour
+
+            </a>
+
+        </div>
+
+        <!-- Thông tin sản phẩm -->
+        <a href="javascript:void(0);" id="productBtn">
+            🚌 Thông tin sản phẩm ▼
         </a>
+
+        <div id="productMenu" style="display:none;">
+
+            <a href="javascript:void(0);"
+                onclick="openPage('view.php?id=<?= $first_id ?>','🏢 Thông tin công ty')"
+                class="sub-item">
+
+                🏢 Thông tin công ty
+
+            </a>
+
+            <a href="javascript:void(0);"
+                onclick="openPage('view_tour.php?id=<?= $first_id ?>','🚌 Thông tin tour')"
+                class="sub-item">
+
+                🚌 Thông tin tour
+
+            </a>
+
+        </div>
 
         <a href="/tourism_association/login/logout.php">
             🚪 Đăng xuất
         </a>
 
     </div>
+    <div class="content">
 
-
-    <div class="main">
-
-        <div class="top-box">
-
-            <form method="GET">
-
-                <div class="search-group">
-
-                    <input
-                        type="text"
-                        name="keyword"
-                        placeholder="Tìm công ty..."
-                        value="<?= htmlspecialchars($keyword) ?>">
-
-                    <button
-                        class="btn btn-search"
-                        type="submit">
-
-                        Tìm kiếm
-
-                    </button>
-
-                    <a
-                        href="add.php"
-                        class="btn btn-add">
-
-                        + Thêm
-
-                    </a>
-
-                    <a
-                        href="edit.php?id=<?= $first_id ?>"
-                        class="btn"
-                        style="background:#ffc107;color:black;">
-
-                        Sửa
-
-                    </a>
-
-                    <a
-                        href="delete.php?id=<?= $first_id ?>"
-                        class="btn"
-                        style="background:#dc3545;"
-                        onclick="return confirm('Bạn chắc chắn muốn xóa?')">
-
-                        Xóa
-
-                    </a>
-
-                    <a
-                        href="my_travel.php"
-                        class="btn btn-back">
-
-                        Làm mới
-
-                    </a>
-
-                </div>
-
-            </form>
-
+        <div id="tab-bar">
+            <div class="tab active" id="homeTab">
+                Trang chủ
+            </div>
         </div>
 
+        <div id="home-content"></div>
 
-        <div class="table-box">
 
-            <table>
+        <div class="main">
 
-                <tr>
+            <div class="top-box">
 
-                    <th>ID</th>
-                    <th>Tên</th>
-                    <th>Logo</th>
-                    <th>Đại diện</th>
-                    <th>Loại hình</th>
-                    <th>Trạng thái</th>
-                    <th>Xem</th>
+                <form method="GET">
 
-                </tr>
+                    <div class="search-group">
 
-                <?php while ($row = mysqli_fetch_assoc($result)) { ?>
+                        <input
+                            type="text"
+                            name="keyword"
+                            placeholder="Tìm công ty..."
+                            value="<?= htmlspecialchars($keyword) ?>">
+
+                        <button
+                            class="btn btn-search"
+                            type="submit">
+
+                            Tìm kiếm
+
+                        </button>
+
+                        <a
+                            href="add.php"
+                            class="btn btn-add">
+
+                            + Thêm
+
+                        </a>
+
+                        <a
+                            href="edit.php?id=<?= $first_id ?>"
+                            class="btn"
+                            style="background:#ffc107;color:black;">
+
+                            Sửa
+
+                        </a>
+
+                        <a
+                            href="delete.php?id=<?= $first_id ?>"
+                            class="btn"
+                            style="background:#dc3545;"
+                            onclick="return confirm('Bạn chắc chắn muốn xóa?')">
+
+                            Xóa
+
+                        </a>
+
+                        <a
+                            href="my_travel.php"
+                            class="btn btn-back">
+
+                            Làm mới
+
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <div class="table-box">
+
+                <table>
 
                     <tr>
 
-                        <td>
-                            <?= $row['agency_id'] ?>
-                        </td>
-
-                        <td>
-
-                            <a href="view.php?id=<?= $row['agency_id'] ?>">
-
-                                <?= htmlspecialchars($row['agency_name']) ?>
-
-                            </a>
-
-                        </td>
-
-                        <td>
-
-                            <?php
-
-                            if (!empty($row['image'])) {
-
-                                $image = "../../../" . $row['image'];
-                            } else {
-
-                                $image = "../../../assets/images/travel_agencies/default.png";
-                            }
-
-                            ?>
-
-                            <img src="<?= $image ?>">
-
-                        </td>
-
-                        <td>
-
-                            <?= htmlspecialchars($row['representative']) ?>
-
-                        </td>
-
-                        <td>
-
-                            <?= htmlspecialchars($row['business_type']) ?>
-
-                        </td>
-
-                        <td>
-
-                            <span class="status">
-
-                                <?= htmlspecialchars($row['status']) ?>
-
-                            </span>
-
-                        </td>
-
-                        <td>
-
-                            <a
-                                class="btn-view"
-                                href="view.php?id=<?= $row['agency_id'] ?>">
-
-                                Xem chi tiết
-
-                            </a>
-
-                        </td>
+                        <th>ID</th>
+                        <th>Tên</th>
+                        <th>Logo</th>
+                        <th>Đại diện</th>
+                        <th>Loại hình</th>
+                        <th>Trạng thái</th>
+                        <th>Xem</th>
 
                     </tr>
 
-                <?php } ?>
+                    <?php while ($row = mysqli_fetch_assoc($result)) { ?>
 
-            </table>
+                        <tr>
+
+                            <td>
+                                <?= $row['agency_id'] ?>
+                            </td>
+
+                            <td>
+
+                                <a href="view.php?id=<?= $row['agency_id'] ?>">
+
+                                    <?= htmlspecialchars($row['agency_name']) ?>
+
+                                </a>
+
+                            </td>
+
+                            <td>
+
+                                <?php
+
+                                if (!empty($row['image'])) {
+
+                                    $image = "../../../" . $row['image'];
+                                } else {
+
+                                    $image = "../../../assets/images/travel_agencies/default.png";
+                                }
+
+                                ?>
+
+                                <img src="<?= $image ?>">
+
+                            </td>
+
+                            <td>
+
+                                <?= htmlspecialchars($row['representative']) ?>
+
+                            </td>
+
+                            <td>
+
+                                <?= htmlspecialchars($row['business_type']) ?>
+
+                            </td>
+
+                            <td>
+
+                                <span class="status">
+
+                                    <?= htmlspecialchars($row['status']) ?>
+
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                <a
+                                    class="btn-view"
+                                    href="view.php?id=<?= $row['agency_id'] ?>">
+
+                                    Xem chi tiết
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                    <?php } ?>
+
+                </table>
+
+            </div>
 
         </div>
+    </div>
+
+    <iframe
+        id="page-frame"
+        style="display:none;width:100%;height:calc(100vh - 42px);border:none;">
+    </iframe>
 
     </div>
 
     <?php include '../../../uploads/translate.php'; ?>
+    <script>
+        document.getElementById("updateBtn").onclick = function() {
+            let menu = document.getElementById("updateMenu");
+            menu.style.display = (menu.style.display == "block") ? "none" : "block";
+        };
+    </script>
+    <script>
+        let openedTabs = {};
+
+        function openPage(page, title) {
+
+            document.getElementById("tab-bar").style.display = "flex";
+
+            let id = "tab_" + btoa(page);
+
+            if (openedTabs[id]) {
+                activateTab(id, page);
+                return;
+            }
+
+            let tab = document.createElement("div");
+
+            tab.className = "tab";
+            tab.id = id;
+
+            tab.innerHTML = title + '<span class="close"> ×</span>';
+
+            document.getElementById("tab-bar").appendChild(tab);
+
+            openedTabs[id] = page;
+
+            tab.onclick = function(e) {
+
+                if (e.target.classList.contains("close")) {
+                    closeTab(id);
+                    return;
+                }
+
+                activateTab(id, page);
+
+            };
+
+            activateTab(id, page);
+
+        }
+
+        function activateTab(id, page) {
+
+            document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+
+            document.getElementById(id).classList.add("active");
+
+            document.getElementById("home-content").style.display = "none";
+
+            let frame = document.getElementById("page-frame");
+
+            frame.style.display = "block";
+            frame.src = page;
+
+        }
+
+        function closeTab(id) {
+
+            delete openedTabs[id];
+
+            document.getElementById(id).remove();
+
+            let tabs = document.querySelectorAll("#tab-bar .tab");
+
+            if (tabs.length == 1) {
+                showHome();
+                return;
+            }
+
+            let last = tabs[tabs.length - 1];
+
+            activateTab(last.id, openedTabs[last.id]);
+
+        }
+
+        function showHome() {
+
+            document.getElementById("tab-bar").style.display = "none";
+
+            document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+
+            document.getElementById("homeTab").classList.add("active");
+
+            document.getElementById("home-content").style.display = "block";
+
+            let frame = document.getElementById("page-frame");
+
+            frame.style.display = "none";
+            frame.src = "";
+
+        }
+
+        document.getElementById("homeTab").onclick = showHome;
+
+        document.getElementById("updateBtn").onclick = function() {
+
+            let menu = document.getElementById("updateMenu");
+
+            menu.style.display = (menu.style.display == "block") ? "none" : "block";
+
+        };
+    </script>
 
 </body>
 
