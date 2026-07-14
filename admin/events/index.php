@@ -137,12 +137,7 @@ $result = mysqli_query($conn, $sql);
     <div class="top-bar">
         <h2>🎉 Quản lý Sự kiện</h2>
         <div>
-            <a
-                href="../dashboard.php"
-                class="btn btn-dashboard">
-                🏠 Dashboard
-            </a>
-
+            
             <a
                 href="add.php"
                 class="btn btn-add">

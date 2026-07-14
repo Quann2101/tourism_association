@@ -145,13 +145,7 @@ $result = mysqli_query(
     <div class="container">
 
         <h2>🍜 Quản lý Ẩm thực</h2>
-        <a
-            href="../dashboard.php"
-            class="btn dashboard">
 
-            🏠 Quay về Dashboard
-
-        </a>
         <br><br>
 
         <a href="add.php" class="btn add">

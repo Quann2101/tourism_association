@@ -24,9 +24,6 @@ $result = mysqli_query($conn,$sql);
 
 <h2>Danh sách thanh toán</h2>
 
-<a href="../dashboard.php">
-Dashboard
-</a>
 
 |
 

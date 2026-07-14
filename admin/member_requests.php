@@ -284,9 +284,7 @@ $result = mysqli_query($conn, $sql);
 <body>
 
     <h2>Đơn đăng ký hội viên</h2>
-    <a href="dashboard.php" class="btn-back">
-        ← Quay lại Dashboard
-    </a>
+    
     <table>
         <tr>
             <th>Người dùng</th>

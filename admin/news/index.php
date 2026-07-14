@@ -120,11 +120,7 @@ $result = mysqli_query(
 
         <div class="top-actions">
 
-            <a
-                href="../dashboard.php"
-                class="btn dashboard">
-                🏠 Dashboard
-            </a>
+    
 
             <a
                 href="add.php"

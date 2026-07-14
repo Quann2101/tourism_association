@@ -7,18 +7,18 @@ if (!isset($_SESSION['user_id'])) {
     exit();
 }
 
-$user_id=(int)$_SESSION['user_id'];
+$user_id = (int)$_SESSION['user_id'];
 
-$keyword="";
+$keyword = "";
 
-if(isset($_GET['keyword'])){
+if (isset($_GET['keyword'])) {
 
-$keyword=mysqli_real_escape_string(
-$conn,
-$_GET['keyword']
-);
+    $keyword = mysqli_real_escape_string(
+        $conn,
+        $_GET['keyword']
+    );
 
-$sql="
+    $sql = "
 SELECT *
 FROM restaurants
 WHERE user_id='$user_id'
@@ -28,31 +28,29 @@ OR address LIKE '%$keyword%'
 OR cuisine_type LIKE '%$keyword%'
 )
 ";
+} else {
 
-}else{
-
-$sql="
+    $sql = "
 SELECT *
 FROM restaurants
 WHERE user_id='$user_id'
 ";
-
 }
 
-$result=mysqli_query($conn,$sql);
+$result = mysqli_query($conn, $sql);
 
 
-$first=mysqli_fetch_assoc(
-mysqli_query(
-$conn,
-"SELECT restaurant_id
+$first = mysqli_fetch_assoc(
+    mysqli_query(
+        $conn,
+        "SELECT restaurant_id
 FROM restaurants
 WHERE user_id='$user_id'
 LIMIT 1"
-)
+    )
 );
 
-$first_id=$first['restaurant_id'] ?? 0;
+$first_id = $first['restaurant_id'] ?? 0;
 
 ?>
 
@@ -61,385 +59,631 @@ $first_id=$first['restaurant_id'] ?? 0;
 
 <head>
 
-<meta charset="UTF-8">
-<title>Nhà hàng của tôi</title>
+    <meta charset="UTF-8">
+    <title>Nhà hàng của tôi</title>
 
-<style>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI';
+        }
 
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:'Segoe UI';
-}
+        body {
+            display: flex;
+            background: #eef2f7;
+        }
 
-body{
-display:flex;
-background:#eef2f7;
-}
 
-.sidebar{
+        .logo {
 
-width:260px;
-background:#dce8f6;
-padding:30px;
-min-height:100vh;
+            font-size: 30px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 30px;
 
-}
+        }
 
-.logo{
 
-font-size:30px;
-font-weight:bold;
-text-align:center;
-margin-bottom:30px;
+        .main {
 
-}
+            flex: 1;
+            padding: 30px;
 
-.sidebar a{
+        }
 
-display:block;
-padding:18px;
-margin-bottom:15px;
-background:white;
-border-radius:18px;
-text-decoration:none;
-color:#333;
-font-weight:bold;
-text-align:center;
-transition:.3s;
+        .top-box {
 
-}
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, .1);
 
-.sidebar a:hover{
+        }
 
-background:#fd7e14;
-color:white;
+        .search-group {
 
-}
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
 
-.main{
+        }
 
-flex:1;
-padding:30px;
+        .search-group input {
 
-}
+            padding: 14px;
+            width: 300px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
 
-.top-box{
+        }
 
-background:white;
-padding:25px;
-border-radius:20px;
-margin-bottom:25px;
-box-shadow:0 5px 20px rgba(0,0,0,.1);
+        .btn {
 
-}
+            padding: 14px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            color: white;
+            border: none;
+            cursor: pointer;
 
-.search-group{
+        }
 
-display:flex;
-gap:15px;
-align-items:center;
-flex-wrap:wrap;
+        .btn-search {
+            background: #fd7e14;
+        }
 
-}
+        .btn-add {
+            background: #28a745;
+        }
 
-.search-group input{
+        .btn-edit {
+            background: #ffc107;
+            color: black;
+        }
 
-padding:14px;
-width:300px;
-border:1px solid #ddd;
-border-radius:10px;
+        .btn-delete {
+            background: #dc3545;
+        }
 
-}
+        .btn-refresh {
+            background: #6c757d;
+        }
 
-.btn{
+        .table-box {
 
-padding:14px 20px;
-border-radius:10px;
-text-decoration:none;
-font-weight:bold;
-color:white;
-border:none;
-cursor:pointer;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, .1);
 
-}
+        }
 
-.btn-search{
-background:#fd7e14;
-}
+        table {
 
-.btn-add{
-background:#28a745;
-}
+            width: 100%;
+            border-collapse: collapse;
 
-.btn-edit{
-background:#ffc107;
-color:black;
-}
+        }
 
-.btn-delete{
-background:#dc3545;
-}
+        th {
 
-.btn-refresh{
-background:#6c757d;
-}
+            background: #fd7e14;
+            color: white;
+            padding: 18px;
 
-.table-box{
+        }
 
-background:white;
-border-radius:20px;
-overflow:hidden;
-box-shadow:0 5px 20px rgba(0,0,0,.1);
+        td {
 
-}
+            padding: 18px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
 
-table{
+        }
 
-width:100%;
-border-collapse:collapse;
+        img {
 
-}
+            width: 140px;
+            height: 90px;
+            object-fit: cover;
+            border-radius: 10px;
 
-th{
+        }
 
-background:#fd7e14;
-color:white;
-padding:18px;
+        .status {
 
-}
+            display: inline-block;
+            padding: 10px 18px;
+            background: #28a745;
+            color: white;
+            border-radius: 30px;
+            font-size: 13px;
 
-td{
+        }
 
-padding:18px;
-text-align:center;
-border-bottom:1px solid #eee;
+        .btn-view {
 
-}
+            padding: 10px 15px;
+            background: #0d6efd;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
 
-img{
+        }
 
-width:140px;
-height:90px;
-object-fit:cover;
-border-radius:10px;
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            background: #fd7e14;
+            position: fixed;
+            overflow-y: auto;
+        }
 
-}
+        .sidebar h2 {
+            color: #fff;
+            text-align: center;
+            padding: 25px 0;
+            margin: 0;
+            font-size: 24px;
+        }
 
-.status{
+        .sidebar a {
+            display: block;
+            padding: 15px 20px;
+            color: #fff;
+            text-decoration: none;
+            transition: .3s;
+            font-weight: 500;
+            background: none;
+            margin: 0;
+            border-radius: 0;
+        }
 
-display:inline-block;
-padding:10px 18px;
-background:#28a745;
-color:white;
-border-radius:30px;
-font-size:13px;
+        .sidebar a:hover {
+            background: #fb923c;
+        }
 
-}
+        .sub-item {
+            display: block;
+            padding: 13px 20px 13px 45px !important;
+            background: #fb923c !important;
+            color: #fff !important;
+        }
 
-.btn-view{
+        .sub-item:hover {
+            background: #fdba74 !important;
+        }
 
-padding:10px 15px;
-background:#0d6efd;
-color:white;
-text-decoration:none;
-border-radius:10px;
+        .content {
+            flex: 1;
+            margin-left: 250px;
+        }
 
-}
+        #tab-bar {
+            height: 42px;
+            display: none;
+            background: #ea580c;
+            overflow-x: auto;
+        }
 
-</style>
+        .tab {
+            padding: 10px 20px;
+            color: #fff;
+            cursor: pointer;
+            border-right: 1px solid rgba(255, 255, 255, .2);
+        }
+
+        .tab.active {
+            background: #fff;
+            color: #000;
+        }
+
+        .close {
+            color: red;
+            margin-left: 8px;
+            cursor: pointer;
+        }
+    </style>
 
 </head>
 
 <body>
 
-<div class="sidebar">
+    <div class="sidebar">
 
-<div class="logo">
-Hội viên
-</div>
+        <h2>HỘI VIÊN</h2>
 
-<a href="../index.php">
-🏠 Trang chủ
-</a>
+        <a href="javascript:void(0)" onclick="showHome()">
+            🏠 Trang chủ
+        </a>
 
-<a href="edit.php?id=<?= $first_id ?>">
-📝 Cập nhật thông tin
-</a>
+        <!-- CẬP NHẬT THÔNG TIN -->
 
-<a href="view.php?id=<?= $first_id ?>">
-🍽 Thông tin sản phẩm
-</a>
+        <a href="javascript:void(0);" id="updateBtn">
+            📝 Cập nhật thông tin ▼
+        </a>
 
-<a href="/tourism_association/login/logout.php">
-🚪 Đăng xuất
-</a>
+        <div id="updateMenu" style="display:none;">
 
-</div>
+            <a href="javascript:void(0)"
+                onclick="openPage('edit.php?id=<?= $first_id ?>','🍽 Thông tin nhà hàng')"
+                class="sub-item">
 
+                🍽 Thông tin nhà hàng
 
-<div class="main">
+            </a>
 
-<div class="top-box">
+            <a href="javascript:void(0)"
+                onclick="openPage('edit_menu.php?id=<?= $first_id ?>','📖 Thực đơn')"
+                class="sub-item">
 
-<form method="GET">
+                📖 Thực đơn
 
-<div class="search-group">
+            </a>
 
-<input
-type="text"
-name="keyword"
-placeholder="Tìm nhà hàng..."
-value="<?= htmlspecialchars($keyword) ?>">
+        </div>
 
-<button
-class="btn btn-search"
-type="submit">
+        <!-- THÔNG TIN SẢN PHẨM -->
 
-Tìm kiếm
+        <a href="javascript:void(0);" id="productBtn">
+            🍽 Thông tin sản phẩm ▼
+        </a>
 
-</button>
+        <div id="productMenu" style="display:none;">
 
-<a
-href="add.php"
-class="btn btn-add">
+            <a href="javascript:void(0)"
+                onclick="openPage('view.php?id=<?= $first_id ?>','🍽 Thông tin nhà hàng')"
+                class="sub-item">
 
-+ Thêm
+                🍽 Thông tin nhà hàng
 
-</a>
+            </a>
 
-<a
-href="edit.php?id=<?= $first_id ?>"
-class="btn btn-edit">
+            <a href="javascript:void(0)"
+                onclick="openPage('menu_images.php?id=<?= $first_id ?>','🖼 Hình ảnh thực đơn')"
+                class="sub-item">
 
-Sửa
+                🖼 Hình ảnh thực đơn
 
-</a>
+            </a>
 
-<a
-href="delete.php?id=<?= $first_id ?>"
-class="btn btn-delete"
-onclick="return confirm('Bạn chắc chắn muốn xóa?')">
+        </div>
 
-Xóa
+        <hr style="margin:18px 0;border:none;border-top:1px solid rgba(255,255,255,.2);">
 
-</a>
+        <a href="/tourism_association/login/logout.php">
+            🚪 Đăng xuất
+        </a>
 
-<a
-href="my_restaurant.php"
-class="btn btn-refresh">
+    </div>
 
-Làm mới
+    <div class="content">
 
-</a>
+        <div id="tab-bar">
+            <div class="tab active" id="homeTab">
+                Trang chủ
+            </div>
+        </div>
 
-</div>
+        <div id="main-content">
 
-</form>
+            <div id="home-content">
 
-</div>
+                <div class="main">
 
+                    <div class="top-box">
 
-<div class="table-box">
+                        <form method="GET">
 
-<table>
+                            <div class="search-group">
 
-<tr>
+                                <input
+                                    type="text"
+                                    name="keyword"
+                                    placeholder="Tìm nhà hàng..."
+                                    value="<?= htmlspecialchars($keyword) ?>">
 
-<th>ID</th>
-<th>Tên</th>
-<th>Ảnh</th>
-<th>Ẩm thực</th>
-<th>Sức chứa</th>
-<th>Trạng thái</th>
-<th>Xem</th>
+                                <button
+                                    class="btn btn-search"
+                                    type="submit">
 
-</tr>
+                                    Tìm kiếm
 
-<?php while($row=mysqli_fetch_assoc($result)){ ?>
+                                </button>
 
-<tr>
+                                <a
+                                    href="add.php"
+                                    class="btn btn-add">
 
-<td>
-<?= $row['restaurant_id'] ?>
-</td>
+                                    + Thêm
 
-<td>
+                                </a>
 
-<a href="view.php?id=<?= $row['restaurant_id'] ?>">
+                                <button
+                                    type="button"
+                                    class="btn btn-edit"
+                                    onclick="editRestaurant()">
 
-<?= htmlspecialchars($row['restaurant_name']) ?>
+                                    Sửa
 
-</a>
+                                </button>
 
-</td>
+                                <button
+                                    type="button"
+                                    class="btn btn-delete"
+                                    onclick="deleteRestaurant()">
 
-<td>
+                                    Xóa
 
-<?php
+                                </button>
 
-if(!empty($row['image'])){
+                                <a
+                                    href="my_restaurant.php"
+                                    class="btn btn-refresh">
 
-$image="../../../".$row['image'];
+                                    Làm mới
 
-}else{
+                                </a>
 
-$image="../../../assets/images/restaurants/default.jpg";
+                            </div>
 
-}
+                        </form>
 
-?>
+                    </div>
 
-<img src="<?= $image ?>">
+                    <div class="table-box">
 
-</td>
+                        <table>
 
-<td>
+                            <tr>
 
-<?= htmlspecialchars($row['cuisine_type']) ?>
+                                <th width="40">
+                                    <input type="checkbox" id="checkAll">
+                                </th>
 
-</td>
+                                <th>ID</th>
+                                <th>Tên</th>
+                                <th>Ảnh</th>
+                                <th>Ẩm thực</th>
+                                <th>Sức chứa</th>
+                                <th>Trạng thái</th>
+                                <th>Xem</th>
 
-<td>
+                            </tr>
 
-<?= $row['capacity'] ?>
+                            <?php while ($row = mysqli_fetch_assoc($result)) { ?>
 
-</td>
+                                <tr>
 
-<td>
+                                    <td>
+                                        <input
+                                            type="checkbox"
+                                            class="restaurant-check"
+                                            value="<?= $row['restaurant_id'] ?>">
+                                    </td>
 
-<span class="status">
+                                    <td><?= $row['restaurant_id'] ?></td>
 
-<?= $row['status'] ?>
+                                    <td>
 
-</span>
+                                        <a href="view.php?id=<?= $row['restaurant_id'] ?>">
 
-</td>
+                                            <?= htmlspecialchars($row['restaurant_name']) ?>
 
-<td>
+                                        </a>
 
-<a
-class="btn-view"
-href="view.php?id=<?= $row['restaurant_id'] ?>">
+                                    </td>
 
-Xem chi tiết
+                                    <td>
 
-</a>
+                                        <?php
 
-</td>
+                                        if (!empty($row['image'])) {
 
-</tr>
+                                            $image = "../../../" . $row['image'];
+                                        } else {
 
-<?php } ?>
+                                            $image = "../../../assets/images/restaurants/default.jpg";
+                                        }
 
-</table>
+                                        ?>
 
-</div>
+                                        <img src="<?= $image ?>">
 
-</div>
+                                    </td>
 
-<?php include '../../../uploads/translate.php';?>
+                                    <td><?= htmlspecialchars($row['cuisine_type']) ?></td>
+
+                                    <td><?= $row['capacity'] ?></td>
+
+                                    <td>
+
+                                        <span class="status">
+
+                                            <?= $row['status'] ?>
+
+                                        </span>
+
+                                    </td>
+
+                                    <td>
+
+                                        <a
+                                            class="btn-view"
+                                            href="view.php?id=<?= $row['restaurant_id'] ?>">
+
+                                            Xem chi tiết
+
+                                        </a>
+
+                                    </td>
+
+                                </tr>
+
+                            <?php } ?>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <iframe
+            id="page-frame"
+            style="
+            display:none;
+            width:100%;
+            height:calc(100vh - 42px);
+            border:none;
+            background:#fff;
+            border-radius:12px;">
+        </iframe>
+
+    </div>
+    <?php include '../../../uploads/translate.php'; ?>
+    <script>
+        const updateBtn = document.getElementById("updateBtn");
+
+        const updateMenu = document.getElementById("updateMenu");
+
+        updateBtn.onclick = function() {
+
+            updateMenu.style.display =
+                updateMenu.style.display == "block" ?
+                "none" : "block";
+
+        };
+
+        const productBtn = document.getElementById("productBtn");
+
+        const productMenu = document.getElementById("productMenu");
+
+        productBtn.onclick = function() {
+
+            productMenu.style.display =
+                productMenu.style.display == "block" ?
+                "none" : "block";
+
+        };
+    </script>
+    <script>
+        let openedTabs = {};
+
+        function openPage(page, title) {
+
+            document.getElementById("tab-bar").style.display = "flex";
+
+            let id = "tab_" + btoa(page);
+
+            if (openedTabs[id]) {
+                activateTab(id, page);
+                return;
+            }
+
+            let tab = document.createElement("div");
+
+            tab.className = "tab";
+
+            tab.id = id;
+
+            tab.innerHTML = title + '<span class="close"> ×</span>';
+
+            document.getElementById("tab-bar").appendChild(tab);
+
+            openedTabs[id] = page;
+
+            tab.onclick = function(e) {
+
+                if (e.target.classList.contains("close")) {
+
+                    closeTab(id);
+
+                    return;
+
+                }
+
+                activateTab(id, page);
+
+            };
+
+            activateTab(id, page);
+
+        }
+
+        function activateTab(id, page) {
+
+            document.querySelectorAll(".tab").forEach(function(tab) {
+
+                tab.classList.remove("active");
+
+            });
+
+            document.getElementById(id).classList.add("active");
+
+            document.getElementById("home-content").style.display = "none";
+
+            let frame = document.getElementById("page-frame");
+
+            frame.style.display = "block";
+
+            frame.src = page;
+
+        }
+
+        function closeTab(id) {
+
+            delete openedTabs[id];
+
+            document.getElementById(id).remove();
+
+            let tabs = document.querySelectorAll("#tab-bar .tab");
+
+            if (tabs.length == 1) {
+
+                showHome();
+
+                return;
+
+            }
+
+            let last = tabs[tabs.length - 1];
+
+            activateTab(last.id, openedTabs[last.id]);
+
+        }
+
+        function showHome() {
+
+            document.querySelectorAll(".tab").forEach(function(tab) {
+
+                tab.classList.remove("active");
+
+            });
+
+            document.getElementById("homeTab").classList.add("active");
+
+            document.getElementById("home-content").style.display = "block";
+
+            let frame = document.getElementById("page-frame");
+
+            frame.src = "";
+
+            frame.style.display = "none";
+
+        }
+
+        document.getElementById("homeTab").onclick = showHome;
+    </script>
 
 </body>
+
 </html>

@@ -146,10 +146,7 @@ $result = mysqli_query(
 
             <div class="action-group">
 
-                <a href="../dashboard.php"
-                    class="btn dashboard">
-                    🏠 Dashboard
-                </a>
+                
 
                 <a href="add.php"
                     class="btn add">

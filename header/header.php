@@ -117,7 +117,7 @@ if (session_status() == PHP_SESSION_NONE) {
 
             /* LINK QUẢN LÝ DOANH NGHIỆP */
 
-            $memberLink = "/tourism_association/admin/my_business.php";
+            $memberLink = "/tourism_association/admin/members/my_business.php";
 
             if ($_SESSION['role'] == "member") {
 
@@ -151,7 +151,7 @@ if (session_status() == PHP_SESSION_NONE) {
                         case "lữ hành":
                         case "agency":
 
-                            $memberLink = "/tourism_association/admin/members/travel_agencies/my_agency.php";
+                            $memberLink = "/tourism_association/admin/members/travel_agencies/my_travel.php";
                             break;
 
                         case "khu vui chơi":

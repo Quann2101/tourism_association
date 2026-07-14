@@ -79,9 +79,7 @@ $result = mysqli_query(
 
 <body>
 
-    <a href="dashboard.php" class="btn-back">
-        ← Quay lại Dashboard
-    </a>
+    
     <h2>Quản lý người dùng</h2>
     <table>
 

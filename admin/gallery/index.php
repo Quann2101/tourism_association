@@ -182,11 +182,7 @@ $result = mysqli_query(
     <div class="container">
         <h2>Quản lý Thư viện ảnh</h2>
         <div class="top-actions">
-            <a
-                href="../dashboard.php"
-                class="btn dashboard">
-                🏠 Dashboard
-            </a>
+            
 
             <a
                 href="add.php"
