@@ -2,257 +2,193 @@
 session_start();
 require_once '../../../config/database.php';
 
-$id = $_GET['id'];
+$id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 $from = $_GET['from'] ?? 'index';
-$result = mysqli_query(
-    $conn,
-    "SELECT * FROM restaurants WHERE restaurant_id='$id'"
-);
+
+$sql = "
+SELECT *
+FROM restaurants
+WHERE restaurant_id='$id'
+LIMIT 1
+";
+
+$result = mysqli_query($conn, $sql);
+
+if (mysqli_num_rows($result) == 0) {
+    die("Không tìm thấy nhà hàng.");
+}
 
 $row = mysqli_fetch_assoc($result);
 
-?>
-<?php
+/* Ảnh đại diện */
 
 if (!empty($row['image'])) {
 
     $image = "../../../" . $row['image'];
 } else {
 
-    if ($row['restaurant_name'] == "Nhà hàng Sen Vàng") {
-
-        $image = "../../../assets/images/restaurants/senvang.jpg";
-    } elseif ($row['restaurant_name'] == "Nhà hàng Hương Quê") {
-
-        $image = "../../../assets/images/restaurants/huongque.jfif";
-    } elseif ($row['restaurant_name'] == "Nhà hàng Sông Lô") {
-
-        $image = "../../../assets/images/restaurants/songlo.jfif";
-    } else {
-
-        $image = "../../../assets/images/restaurants/default.jpg";
-    }
+    $image = "../../../assets/images/restaurants/default.jpg";
 }
-?>
 
-<!DOCTYPE html>
-<html>
+
+/* Danh sách liên hệ */
+
+$sqlContact = mysqli_query(
+
+    $conn,
+
+    "
+SELECT *
+FROM contacts
+WHERE object_type='restaurant'
+AND object_id='" . $row['restaurant_id'] . "'
+AND is_public=1
+ORDER BY sort_order,id
+"
+
+);
+
+
+/* Album ảnh */
+$sqlGallery = mysqli_query(
+
+    $conn,
+
+    "
+    SELECT *
+    FROM gallery_images
+    WHERE object_type='restaurant'
+    AND object_id='" . $row['restaurant_id'] . "'
+    ORDER BY sort_order,image_id DESC
+    "
+
+);
+
+/* Menu */
+
+$sqlMenu = mysqli_query(
+
+    $conn,
+
+    "
+SELECT *
+FROM restaurant_menu
+WHERE restaurant_id='" . $row['restaurant_id'] . "'
+ORDER BY menu_id DESC
+"
+
+);
+?>
 
 <head>
     <meta charset="UTF-8">
-    <title><?= $row['restaurant_name'] ?></title>
-
+    <title><?= htmlspecialchars($row['restaurant_name']) ?></title>
     <style>
-        body {
-            font-family: 'Segoe UI', sans-serif;
-            background: #f4f7fb;
+        * {
             margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #f3f6fb;
             padding: 30px;
+            color: #333;
         }
 
         .banner {
             width: 100%;
-            max-width: 1100px;
+            max-width: 1200px;
             height: 420px;
             object-fit: cover;
             display: block;
             margin: auto;
             border-radius: 20px;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, .15);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .18);
         }
 
         .container {
-            max-width: 1100px;
-            margin: 25px auto;
+            max-width: 1200px;
+            margin: 30px auto;
         }
 
         .card {
-            background: white;
-            padding: 35px;
+            background: #fff;
             border-radius: 20px;
+            padding: 35px;
             box-shadow: 0 8px 25px rgba(0, 0, 0, .08);
         }
 
         .title {
-            font-size: 42px;
-            color: #ff7300;
+            font-size: 40px;
+            color: #fd7e14;
             font-weight: bold;
-            margin-bottom: 30px;
+            margin-bottom: 25px;
         }
 
+        /*THÔNG TIN */
         .grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 25px;
-            margin-top: 25px;
         }
 
         .box {
             background: #fafafa;
             padding: 25px;
-            border-radius: 15px;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, .05);
+            border-radius: 18px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, .08);
         }
 
         .box h2 {
+            color: #fd7e14;
             margin-bottom: 20px;
             font-size: 24px;
-            color: #ff7300;
         }
 
-        ul {
-            padding: 0;
-            margin: 0;
+        .box ul {
             list-style: none;
         }
 
-        li {
-            padding: 12px 0;
-            border-bottom: 1px solid #eee;
-            font-size: 17px;
+        .box ul li {
+            padding: 13px 0;
+            border-bottom: 1px solid #ececec;
+            line-height: 1.7;
         }
 
-        .price-box {
-            background: linear-gradient(135deg, #ff7300, #ff9f43);
-            padding: 25px;
-            border-radius: 15px;
-            color: white;
-            margin-top: 30px;
-        }
-
-        .price {
-            font-size: 32px;
-            font-weight: bold;
-        }
-
-        .member {
-            font-size: 18px;
-            margin-top: 10px;
-        }
-
-        .map {
-            margin-top: 30px;
-        }
-
-        iframe {
-            width: 100%;
-            height: 350px;
-            border: none;
-            border-radius: 15px;
-        }
-
-        .btn {
-            display: inline-block;
-            margin-top: 25px;
-            padding: 14px 25px;
-            background: #007bff;
-            color: white;
-            text-decoration: none;
-            border-radius: 10px;
-            font-weight: bold;
-        }
-
-        .btn:hover {
-            background: #0056b3;
-        }
-
-        .menu-box {
-            background: #fff8f2;
-            padding: 20px;
-            border-radius: 15px;
-            margin-top: 20px;
-            border: 1px solid #ffe0c2;
-        }
-
-        .menu-box h3 {
-            color: #fd7e14;
-            margin-bottom: 15px;
-        }
-
-        .menu-list {
-            list-style: none;
+        /*SỐ ĐIỆN THOẠI */
+        .phone-list {
+            margin-top: 12px;
             padding: 0;
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
         }
 
-        .menu-list li {
+        .phone-list li {
+            list-style: none;
             background: white;
-            padding: 12px;
+            border-left: 5px solid #fd7e14;
+            padding: 12px 15px;
+            margin-bottom: 10px;
             border-radius: 10px;
             box-shadow: 0 2px 8px rgba(0, 0, 0, .08);
         }
 
-        .phone-list {
-            list-style: none;
-            padding-left: 15px;
-            margin-top: 10px;
-        }
-
-        .phone-list li {
-            background: #f8f9fa;
-            padding: 10px;
-            margin-bottom: 8px;
-            border-radius: 10px;
-            border-left: 4px solid #ff7300;
-            font-size: 15px;
-        }
-
-        body {
-            font-family: 'Segoe UI';
-        }
-
-        /* CSS cũ ở trên */
-
-        /* CSS nút đặt bàn */
-
-        .btn-book {
-            display: inline-block;
-            margin-top: 20px;
-            margin-right: 10px;
-            padding: 12px 20px;
-            background: #28a745;
-            color: white;
-            text-decoration: none;
-            border-radius: 8px;
-            font-weight: bold;
-            transition: .3s;
-        }
-
-        .btn-book:hover {
-            background: #218838;
-            transform: translateY(-2px);
-        }
-
-        .goog-te-banner-frame.skiptranslate {
-            display: none !important;
-        }
-
-        body {
-            top: 0 !important;
-        }
-
-        .skiptranslate {
-            display: none !important;
-        }
-
+        /*MENU */
         .menu-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
             gap: 15px;
-            margin-top: 20px;
         }
 
         .menu-item {
             background: white;
-            padding: 15px;
             border-radius: 12px;
+            padding: 15px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             box-shadow: 0 3px 10px rgba(0, 0, 0, .08);
-            transition: .3s;
+            transition: .25s;
         }
 
         .menu-item:hover {
@@ -260,177 +196,432 @@ if (!empty($row['image'])) {
         }
 
         .menu-item b {
-            color: #ff7300;
+            color: #fd7e14;
             font-size: 16px;
         }
 
-        .member b {
-            font-size: 24px;
-            color: #fff200;
+        /*ALBUM */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 18px;
         }
 
-        .price-box {
-            padding: 30px;
+        .gallery-image {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: .3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, .15);
         }
 
+        .gallery-image:hover {
+            transform: scale(1.06);
+        }
+
+        /* MAP */
+        .map {
+            margin-top: 35px;
+        }
+
+        .map iframe {
+            width: 100%;
+            height: 420px;
+            border: none;
+            border-radius: 15px;
+        }
+
+        /* BUTTON */
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 35px;
+            flex-wrap: wrap;
+        }
+
+        .btn-book,
         .back {
-            display: inline-block;
-            margin-top: 30px;
-            padding: 12px 20px;
-            background: #007bff;
+            padding: 13px 24px;
             color: white;
             text-decoration: none;
             border-radius: 10px;
+            font-weight: bold;
+            transition: .25s;
+        }
+
+        .btn-book {
+            background: #28a745;
+        }
+
+        .btn-book:hover {
+            background: #218838;
+        }
+
+        .back {
+            background: #0d6efd;
+        }
+
+        .back:hover {
+            background: #0b5ed7;
+        }
+
+        /* LIGHTBOX*/
+
+        #lightbox {
+            display: none;
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, .92);
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        #lightbox img {
+            max-width: 92%;
+            max-height: 92%;
+            border-radius: 15px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, .5);
+        }
+
+        /* RESPONSIVE */
+        @media(max-width:900px) {
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .title {
+                font-size: 30px;
+            }
+
+            .banner {
+                height: 260px;
+            }
 
         }
     </style>
-</head>
 
 <body>
-
     <img src="<?= $image ?>" class="banner">
+
     <div class="container">
+
         <div class="card">
 
             <div class="title">
-                🍽 <?= $row['restaurant_name'] ?>
-            </div>
-
-            <div class="price-box">
-
-                <div class="price">
-                    Set menu: 2.500.000 VNĐ
-                </div>
-
-                <div class="member">
-                    🎁 Giá hội viên( giảm 15%):
-                    <b>
-                        <?= number_format(2500000 * 0.85) ?> VNĐ
-                    </b>
-                </div>
-
+                🍽 <?= htmlspecialchars($row['restaurant_name']) ?>
             </div>
 
             <div class="grid">
+                <!-- THÔNG TIN -->
+
                 <div class="box">
-                    <h2>📋 Thông tin</h2>
+
+                    <h2>📋 Thông tin nhà hàng</h2>
+
                     <ul>
 
-                        <li>📍 <?= $row['address'] ?></li>
                         <li>
-
-                            📞 <b>Liên hệ:</b>
-                            <ul class="phone-list">
-                                <?php
-                                $phones = explode(",", $row['phone']);
-
-                                foreach ($phones as $item) {
-                                ?>
-                                    <li>☎ <?= trim($item) ?></li>
-                                <?php
-                                }
-                                ?>
-                            </ul>
+                            📍
+                            <?= nl2br(htmlspecialchars($row['address'])) ?>
                         </li>
 
-                        <li>📧 <?= $row['email'] ?></li>
-                        <li>🍜 <?= $row['cuisine_type'] ?></li>
-                        <li>👥 <?= $row['capacity'] ?> khách</li>
-                        <li>🎉 Tiệc liên hoan</li>
-                        <li>💍 Tiệc cưới</li>
-                        <li>💰 <?= $row['deposit_policy'] ?></li>
-                        <li>❌ <?= $row['cancellation_policy'] ?></li>
-                        <li>✅ <?= $row['status'] ?></li>
+                        <?php if (mysqli_num_rows($sqlContact) > 0) { ?>
+
+                            <li>
+
+                                <b>📞 Liên hệ</b>
+
+                                <ul class="phone-list">
+                                    <?php
+                                    while ($phone = mysqli_fetch_assoc($sqlContact)) {
+                                    ?>
+                                        <li>
+
+                                            <b><?= htmlspecialchars($phone['contact_name']) ?>:</b>
+
+                                            <?= htmlspecialchars($phone['phone']) ?>
+
+                                        </li>
+
+                                    <?php } ?>
+
+                                </ul>
+
+                            </li>
+
+                        <?php } ?>
+
+                        <?php if (!empty($row['email'])) { ?>
+                            <li>
+                                📧
+                                <?= htmlspecialchars($row['email']) ?>
+
+                            </li>
+
+                        <?php } ?>
+
+
+                        <?php if (!empty($row['cuisine_type'])) { ?>
+
+                            <li>
+                                🍜
+                                <?= htmlspecialchars($row['cuisine_type']) ?>
+                            </li>
+
+                        <?php } ?>
+
+                        <?php if (!empty($row['capacity'])) { ?>
+
+                            <li>
+                                👥
+                                Sức chứa
+
+                                <b><?= number_format($row['capacity']) ?></b>
+                                khách
+
+                            </li>
+
+                        <?php } ?>
+
+
+                        <?php if (!empty($row['total_food'])) { ?>
+
+                            <li>
+                                🍽
+
+                                Tổng món:
+
+                                <b><?= number_format($row['total_food']) ?></b>
+
+                            </li>
+
+                        <?php } ?>
+
+
+                        <?php if (!empty($row['deposit_policy'])) { ?>
+
+                            <li>
+                                💰
+                                Đặt cọc:
+                                <?= nl2br(htmlspecialchars($row['deposit_policy'])) ?>
+
+                            </li>
+
+                        <?php } ?>
+
+                        <?php if (!empty($row['cancellation_policy'])) { ?>
+
+                            <li>
+
+                                ❌
+                                Hủy bàn:
+                                <?= nl2br(htmlspecialchars($row['cancellation_policy'])) ?>
+                            </li>
+                        <?php } ?>
+
+                        <li>
+                            ✅
+                            Trạng thái:
+                            <b><?= htmlspecialchars($row['status']) ?></b>
+                        </li>
                     </ul>
                 </div>
 
+                <!-- MENU -->
 
                 <div class="box">
 
-                    <h2>🍽 Thực đơn nổi bật</h2>
-                    <div class="menu-grid">
+                    <h2>🍽 Thực đơn</h2>
 
-                        <?php
+                    <?php
 
-                        if ($row['restaurant_name'] == "Nhà hàng Sen Vàng") {
+                    if (mysqli_num_rows($sqlMenu) > 0) {
 
-                            $foods = [
-                                ["🍤 Tôm hùm", "850.000đ"],
-                                ["🦀 Cua biển", "650.000đ"],
-                                ["🍲 Lẩu hải sản", "750.000đ"],
-                                ["🐟 Cá hồi sốt", "450.000đ"],
-                                ["🍗 Gà nướng mật ong", "320.000đ"],
-                                ["🥘 Set VIP", "2.500.000đ"]
-                            ];
-                        } elseif ($row['restaurant_name'] == "Nhà hàng Hương Quê") {
+                    ?>
 
-                            $foods = [
-                                ["🐓 Gà đồi Phú Thọ", "300.000đ"],
-                                ["🐟 Cá suối nướng", "280.000đ"],
-                                ["🍖 Thịt lợn bản", "350.000đ"],
-                                ["🍚 Cơm lam", "120.000đ"],
-                                ["🍲 Lẩu quê", "500.000đ"],
-                                ["🥘 Set quê", "1.800.000đ"]
-                            ];
-                        } else {
+                        <div class="menu-grid">
 
-                            $foods = [
-                                ["🦐 Tôm sông Lô", "450.000đ"],
-                                ["🐟 Cá sông", "350.000đ"],
-                                ["🦀 Cua đồng", "250.000đ"],
-                                ["🍲 Lẩu cá", "550.000đ"],
-                                ["🍗 Gà hấp lá chanh", "320.000đ"],
-                                ["🥘 Set Sông Lô", "2.200.000đ"]
-                            ];
-                        }
+                            <?php
 
-                        foreach ($foods as $food) {
-                        ?>
-                            <div class="menu-item">
-                                <span><?= $food[0] ?></span>
-                                <b><?= $food[1] ?></b>
-                            </div>
-                        <?php } ?>
-                    </div>
+                            while ($menu = mysqli_fetch_assoc($sqlMenu)) {
+
+                            ?>
+
+                                <div class="menu-item">
+
+                                    <span>
+
+                                        <?= htmlspecialchars($menu['food_name']) ?>
+
+                                    </span>
+
+                                    <b>
+
+                                        <?= number_format($menu['price']) ?>
+
+                                        VNĐ
+
+                                    </b>
+
+                                </div>
+
+                            <?php } ?>
+
+                        </div>
+
+                    <?php
+
+                    } else {
+
+                    ?>
+
+                        <p style="color:#888">
+                            Nhà hàng chưa cập nhật thực đơn.
+                        </p>
+                    <?php } ?>
                 </div>
             </div>
 
-            <div class="map">
-                <h2>🗺 Vị trí</h2>
-                <?php
-                $map = !empty($row['map_link'])
-                    ? $row['map_link']
-                    : "https://maps.google.com/maps?q=Viet%20Tri&t=&z=13&ie=UTF8&iwloc=&output=embed";
-                ?>
+            <!-- ALBUM ẢNH -->
+            <?php
 
-                <iframe
-                    src="<?= htmlspecialchars($map) ?>"
-                    width="100%"
-                    height="350"
-                    style="border:0;border-radius:10px;"
-                    loading="lazy"
-                    allowfullscreen>
-                </iframe>
-            </div>
+            if (mysqli_num_rows($sqlGallery) > 0) {
 
-            <a href="booking.php?id=<?= $row['restaurant_id'] ?>" class="btn-book">
-                🍽 Đặt bàn ngay
-            </a>
+            ?>
 
-            <?php if ($from == "my") { ?>
-                <a href="my_restaurant.php" class="back">
-                    ← Quay lại
-                </a>
+                <div class="box" style="margin-top:30px;">
 
-            <?php } else { ?>
+                    <h2>🖼 Album hình ảnh</h2>
 
-                <a href="index.php" class="back">
-                    ← Quay lại
-                </a>
+                    <div style="display:flex;flex-wrap:wrap;gap:15px;">
+
+                        <?php
+
+                        while ($gallery = mysqli_fetch_assoc($sqlGallery)) {
+
+                        ?>
+
+                            <img
+                                src="../../../<?= $gallery['image'] ?>"
+                                class="gallery-image"
+                                style="
+                            width:180px;
+                            height:130px;
+                            object-fit:cover;
+                            border-radius:12px;
+                            cursor:pointer;
+                            transition:.3s;
+                            border:3px solid #fff;
+                            box-shadow:0 3px 12px rgba(0,0,0,.15);">
+
+                        <?php } ?>
+
+                    </div>
+
+                </div>
+
             <?php } ?>
+            <!-- GOOGLE MAP -->
+
+            <?php if (!empty($row['map_link'])) { ?>
+
+                <div class="map">
+
+                    <h2>🗺 Vị trí nhà hàng</h2>
+
+                    <iframe
+                        src="<?= htmlspecialchars($row['map_link']) ?>"
+                        loading="lazy"
+                        allowfullscreen>
+                    </iframe>
+
+                </div>
+
+            <?php } ?>
+
+            <!-- NÚT CHỨC NĂNG -->
+            <div style="margin-top:35px;display:flex;gap:15px;flex-wrap:wrap;">
+
+                <a
+                    href="booking.php?id=<?= $row['restaurant_id'] ?>"
+                    class="btn-book">
+                    🍽 Đặt bàn ngay
+                </a>
+
+                <?php if ($from == "my") { ?>
+
+                    <a
+                        href="my_restaurant.php"
+                        class="back">
+                        ← Quay lại
+                    </a>
+
+                <?php } else { ?>
+                    <a
+                        href="index.php"
+                        class="back">
+
+                        ← Quay lại
+
+                    </a>
+
+                <?php } ?>
+            </div>
         </div>
     </div>
+    <!-- LIGHTBOX -->
+    <div
+        id="lightbox"
+        onclick="closeImage()"
+        style="
+        display:none;
+        position:fixed;
+        left:0;
+        top:0;
+        width:100%;
+        height:100%;
+        background:rgba(0,0,0,.9);
+        justify-content:center;
+        align-items:center;
+        z-index:9999;">
+
+        <img
+            id="lightbox-img"
+            style="
+        max-width:92%;
+        max-height:92%;
+        border-radius:15px;
+        box-shadow:0 10px 40px rgba(0,0,0,.5);">
+
+    </div>
+
     <?php include '../../../uploads/translate.php'; ?>
+    <script>
+        document.querySelectorAll(".gallery-image").forEach(function(img) {
+
+            img.onclick = function() {
+
+                document.getElementById("lightbox").style.display = "flex";
+
+                document.getElementById("lightbox-img").src = this.src;
+
+            };
+
+        });
+
+        function closeImage() {
+
+            document.getElementById("lightbox").style.display = "none";
+
+        }
+    </script>
 </body>
 
 </html>

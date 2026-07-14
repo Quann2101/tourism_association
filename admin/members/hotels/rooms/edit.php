@@ -11,10 +11,7 @@ $user_id = (int)$_SESSION['user_id'];
 
 $id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 
-/*==========================
-LẤY DANH SÁCH KHÁCH SẠN
-==========================*/
-
+/*LẤY DANH SÁCH KHÁCH SẠN*/
 $hotelList = mysqli_query($conn, "
 SELECT hotel_id, hotel_name
 FROM hotels
@@ -26,10 +23,7 @@ if (mysqli_num_rows($hotelList) == 0) {
     die("Bạn chưa có khách sạn.");
 }
 
-/*==========================
-LẤY THÔNG TIN PHÒNG
-==========================*/
-
+/*LẤY THÔNG TIN PHÒNG*/
 $result = mysqli_query($conn, "
 SELECT *
 FROM hotel_rooms
@@ -47,10 +41,7 @@ $row = mysqli_fetch_assoc($result);
 
 $old_hotel_id = $row['hotel_id'];
 
-/*==========================
-CẬP NHẬT
-==========================*/
-
+/*CẬP NHẬT*/
 if (isset($_POST['save'])) {
 
     $hotel_id   = (int)$_POST['hotel_id'];
@@ -66,13 +57,9 @@ if (isset($_POST['save'])) {
     );
 
     $room_price = (float)$_POST['room_price'];
-
     $capacity   = (int)$_POST['capacity'];
-
     $room_area  = (int)$_POST['room_area'];
-
     $quantity   = (int)$_POST['quantity'];
-
     $description = mysqli_real_escape_string(
         $conn,
         $_POST['description']
@@ -83,10 +70,7 @@ if (isset($_POST['save'])) {
         $_POST['status']
     );
 
-    /*==========================
-    XỬ LÝ ẢNH
-    ==========================*/
-
+    /*XỬ LÝ ẢNH*/
     $image = $row['image'];
 
     if (
@@ -120,41 +104,24 @@ if (isset($_POST['save'])) {
         $image = "uploads/hotel_rooms/" . $filename;
     }
 
-    /*==========================
-    UPDATE PHÒNG
-    ==========================*/
-
+    /*UPDATE PHÒNG*/
     mysqli_query($conn, "
     UPDATE hotel_rooms
     SET
-
     hotel_id='$hotel_id',
-
     room_name='$room_name',
-
     room_type='$room_type',
-
     room_price='$room_price',
-
     capacity='$capacity',
-
     room_area='$room_area',
-
     quantity='$quantity',
-
     description='$description',
-
     image='$image',
-
     status='$status'
-
     WHERE room_id='$id'
     ");
 
-    /*==========================
-    CẬP NHẬT KHÁCH SẠN CŨ
-    ==========================*/
-
+    /*CẬP NHẬT KHÁCH SẠN CŨ*/
     mysqli_query($conn, "
     UPDATE hotels
     SET
@@ -170,21 +137,14 @@ if (isset($_POST['save'])) {
     ),
 
     min_price=(
-
         SELECT IFNULL(MIN(room_price),0)
-
         FROM hotel_rooms
-
         WHERE hotel_id='$old_hotel_id'
-
     ),
 
     max_price=(
-
         SELECT IFNULL(MAX(room_price),0)
-
         FROM hotel_rooms
-
         WHERE hotel_id='$old_hotel_id'
 
     )
@@ -192,10 +152,7 @@ if (isset($_POST['save'])) {
     WHERE hotel_id='$old_hotel_id'
     ");
 
-    /*==========================
-    CẬP NHẬT KHÁCH SẠN MỚI
-    ==========================*/
-
+    /*CẬP NHẬT KHÁCH SẠN MỚI*/
     mysqli_query($conn, "
     UPDATE hotels
     SET
@@ -213,20 +170,15 @@ if (isset($_POST['save'])) {
     ),
 
     max_price=(
-
         SELECT IFNULL(MAX(room_price),0)
-
         FROM hotel_rooms
-
         WHERE hotel_id='$hotel_id'
-
     )
 
     WHERE hotel_id='$hotel_id'
     ");
 
     header("Location:index.php");
-
     exit();
 }
 ?>

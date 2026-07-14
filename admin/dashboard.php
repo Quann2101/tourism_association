@@ -332,12 +332,8 @@ $totalPayments = mysqli_fetch_assoc(
     </div>
 
     <div class="content">
-
-
         <div id="tab-bar">
-
             <div id="homeTab" style="display:none;"></div>
-
         </div>
 
         <div id="main-content">
@@ -377,7 +373,6 @@ $totalPayments = mysqli_fetch_assoc(
                         Hệ thống quản lý Hiệp hội Du lịch hỗ trợ quản lý hội viên,
                         sự kiện, tin tức, thanh toán và báo cáo thống kê.
                     </p>
-
                 </div>
 
             </div>
@@ -386,14 +381,9 @@ $totalPayments = mysqli_fetch_assoc(
                 id="page-frame"
                 style="display:none;width:100%;height:calc(100vh - 120px);border:none;">
             </iframe>
-
         </div>
 
-
     </div>
-
-    </div>
-
     <script>
         const btn = document.getElementById("memberBtn");
         const menu = document.getElementById("memberMenu");
@@ -408,9 +398,7 @@ $totalPayments = mysqli_fetch_assoc(
         const openedTabs = {};
 
         function openPage(page, title) {
-
             let id = "tab_" + btoa(page);
-
             if (openedTabs[id]) {
                 activateTab(id, page);
                 return;

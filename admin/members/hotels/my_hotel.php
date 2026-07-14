@@ -37,18 +37,6 @@ WHERE user_id='$user_id'
 }
 
 $result = mysqli_query($conn, $sql);
-
-$first = mysqli_fetch_assoc(
-    mysqli_query(
-        $conn,
-        "SELECT hotel_id
-FROM hotels
-WHERE user_id='$user_id'
-LIMIT 1"
-    )
-);
-
-$first_id = $first['hotel_id'] ?? 0;
 ?>
 
 <!DOCTYPE html>
@@ -267,39 +255,37 @@ $first_id = $first['hotel_id'] ?? 0;
         </a>
 
         <!-- ================= CẬP NHẬT THÔNG TIN ================= -->
-
         <a href="javascript:void(0);" id="updateBtn">
-            📝 Cập nhật thông tin ▼
+            📝 Quản lý khách sạn ▼
         </a>
 
         <div id="updateMenu" style="display:none;">
 
             <a href="javascript:void(0)"
-                onclick="openPage('edit.php?id=<?= $first_id ?>','🏨 Cập nhật thông tin khách sạn')"
+                onclick="openPage('manager/index.php','🏨 Quản lý khách sạn')"
                 class="sub-item">
-                🏨 Thông tin khách sạn
+                🏨 Cập nhật khách sạn
             </a>
 
             <a href="javascript:void(0)"
-                onclick="openPage('rooms/index.php','🛏️ Cập nhật thông tin phòng')"
+                onclick="openPage('rooms/index.php','🛏️ Quản lý phòng')"
                 class="sub-item">
                 🛏️ Quản lý phòng
             </a>
-
         </div>
 
         <!-- ================= THÔNG TIN SẢN PHẨM ================= -->
 
         <a href="javascript:void(0);" id="productBtn">
-            🏨 Thông tin sản phẩm ▼
+            🏨 Xem thông tin ▼
         </a>
 
         <div id="productMenu" style="display:none;">
 
             <a href="javascript:void(0)"
-                onclick="openPage('view.php?id=<?= $first_id ?>','🏨 Thông tin khách sạn')"
+                onclick="openPage('manager/index.php?mode=view','🏨 Danh sách khách sạn')"
                 class="sub-item">
-                🏨 Thông tin khách sạn
+                🏨 Danh sách khách sạn
             </a>
 
             <a href="javascript:void(0)"
@@ -307,11 +293,9 @@ $first_id = $first['hotel_id'] ?? 0;
                 class="sub-item">
                 🛏️ Danh sách phòng
             </a>
-
         </div>
 
         <hr style="margin:18px 0;border:none;border-top:1px solid rgba(255,255,255,.2);">
-
         <a href="/tourism_association/login/logout.php">
             🚪 Đăng xuất
         </a>
@@ -590,56 +574,6 @@ $first_id = $first['hotel_id'] ?? 0;
 
                 return ids;
             }
-
-            function editHotel() {
-
-                let ids = getSelectedHotels();
-
-                if (ids.length == 0) {
-
-                    alert("Vui lòng chọn khách sạn.");
-
-                    return;
-
-                }
-
-                if (ids.length > 1) {
-
-                    alert("Chỉ được sửa một khách sạn.");
-
-                    return;
-
-                }
-                location.href = "edit.php?id=" + ids[0];
-            }
-
-            function deleteHotel() {
-
-                let ids = getSelectedHotels();
-
-                if (ids.length == 0) {
-
-                    alert("Vui lòng chọn khách sạn.");
-
-                    return;
-
-                }
-
-                if (!confirm("Bạn chắc chắn muốn xóa?")) {
-
-                    return;
-
-                }
-                location.href = "delete.php?ids=" + ids.join(",");
-            }
-
-            document.getElementById("checkAll").onchange = function() {
-                document.querySelectorAll(".hotel-check").forEach(item => {
-                    item.checked = this.checked;
-                });
-
-            };
         </script>
 </body>
-
 </html>
