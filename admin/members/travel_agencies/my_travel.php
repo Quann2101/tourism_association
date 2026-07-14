@@ -60,7 +60,7 @@ $first_id = $first['agency_id'] ?? 0;
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI';
+            font-family: "Segoe UI", sans-serif;
         }
 
         body {
@@ -69,198 +69,68 @@ $first_id = $first['agency_id'] ?? 0;
         }
 
         .sidebar {
-
-            width: 260px;
-            background: #dce8f6;
-            padding: 30px;
+            width: 240px;
+            background: #6f42c1;
+            padding: 25px;
             min-height: 100vh;
-
+            position: fixed;
+            left: 0;
+            top: 0;
         }
 
         .logo {
-
-            font-size: 30px;
+            font-size: 32px;
             font-weight: bold;
-            margin-bottom: 30px;
             text-align: center;
-
+            margin-bottom: 30px;
         }
 
         .sidebar a {
-
             display: block;
-            padding: 18px;
-            margin-bottom: 15px;
-            background: white;
+            padding: 16px;
+            margin-bottom: 12px;
+            background: #fff;
             border-radius: 18px;
             text-decoration: none;
             color: #333;
             text-align: center;
-            font-weight: bold;
-            transition: .3s;
-
+            font-weight: 600;
+            transition: .25s;
         }
 
         .sidebar a:hover {
-
             background: #6f42c1;
-            color: white;
-
-        }
-
-        .main {
-
-            flex: 1;
-            padding: 30px;
-
-        }
-
-        .top-box {
-
-            background: white;
-            padding: 25px;
-            border-radius: 20px;
-            margin-bottom: 25px;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, .1);
-
-        }
-
-        .search-group {
-
-            display: flex;
-            gap: 15px;
-            align-items: center;
-
-        }
-
-        .search-group input {
-
-            padding: 14px;
-            width: 300px;
-            border: 1px solid #ddd;
-            border-radius: 10px;
-
-        }
-
-        .btn {
-
-            padding: 14px 20px;
-            border-radius: 10px;
-            text-decoration: none;
-            color: white;
-            font-weight: bold;
-
-        }
-
-        .btn-search {
-
-            background: #6f42c1;
-            border: none;
-
-        }
-
-        .btn-add {
-
-            background: #28a745;
-
-        }
-
-        .btn-back {
-
-            background: #6c757d;
-
-        }
-
-        .table-box {
-
-            background: white;
-            border-radius: 20px;
-            overflow: hidden;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, .1);
-
-        }
-
-        table {
-
-            width: 100%;
-            border-collapse: collapse;
-
-        }
-
-        th {
-
-            background: #6f42c1;
-            color: white;
-            padding: 18px;
-
-        }
-
-        td {
-
-            padding: 18px;
-            text-align: center;
-            border-bottom: 1px solid #eee;
-
-        }
-
-        img {
-
-            width: 140px;
-            height: 90px;
-            object-fit: contain;
-            background: white;
-            padding: 5px;
-            border-radius: 10px;
-
-        }
-
-        .btn-view {
-
-            padding: 10px 15px;
-            background: #0d6efd;
-            border-radius: 10px;
-            text-decoration: none;
-            color: white;
-
-        }
-
-        .status {
-
-            display: inline-block;
-            padding: 8px 15px;
-            background: #28a745;
-            color: white;
-            border-radius: 30px;
-
+            color: #fff;
         }
 
         .sub-item {
             display: block;
             padding: 14px 20px 14px 45px !important;
-            background: #b8cbe8;
-            color: #333;
-            text-decoration: none;
+            background: #b8cbe8 !important;
             font-size: 15px;
         }
 
         .sub-item:hover {
-            background: #6f42c1;
+            background: #6f42c1 !important;
             color: #fff;
         }
 
         .content {
             flex: 1;
-            margin-left: 260px;
+            margin-left: 240px;
+            width: calc(100% - 240px);
         }
 
         #tab-bar {
-            height: 42px;
             display: none;
+            height: 42px;
             background: #6f42c1;
             overflow-x: auto;
+            white-space: nowrap;
         }
 
         .tab {
+            display: inline-block;
             padding: 10px 18px;
             color: #fff;
             cursor: pointer;
@@ -276,6 +146,118 @@ $first_id = $first['agency_id'] ?? 0;
             color: red;
             margin-left: 8px;
             cursor: pointer;
+        }
+
+        .main {
+            padding: 28px;
+        }
+
+        .top-box {
+            background: #fff;
+            padding: 24px;
+            border-radius: 18px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, .08);
+            margin-bottom: 24px;
+        }
+
+        .search-group {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .search-group input {
+            width: 280px;
+            padding: 13px 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+        }
+
+        .btn {
+            padding: 13px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            color: #fff;
+            transition: .25s;
+        }
+
+        .btn:hover {
+            opacity: .9;
+        }
+
+        .btn-search {
+            background: #6f42c1;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-add {
+            background: #28a745;
+        }
+
+        .btn-back {
+            background: #6c757d;
+        }
+
+        .table-box {
+            background: #fff;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, .08);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #6f42c1;
+            color: #fff;
+            padding: 18px;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 18px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+            vertical-align: middle;
+        }
+
+        td img {
+            width: 120px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 10px;
+            background: #fff;
+        }
+
+        .btn-view {
+            display: inline-block;
+            padding: 10px 16px;
+            background: #0d6efd;
+            color: #fff;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 8px 18px;
+            background: #28a745;
+            color: #fff;
+            border-radius: 30px;
+            font-size: 14px;
+        }
+
+        #page-frame {
+            width: 100%;
+            height: calc(100vh - 42px);
+            border: none;
+            display: none;
         }
     </style>
 </head>
@@ -318,6 +300,7 @@ $first_id = $first['agency_id'] ?? 0;
         </div>
 
         <!-- Thông tin sản phẩm -->
+        <!-- Thông tin sản phẩm -->
         <a href="javascript:void(0);" id="productBtn">
             🚌 Thông tin sản phẩm ▼
         </a>
@@ -325,10 +308,10 @@ $first_id = $first['agency_id'] ?? 0;
         <div id="productMenu" style="display:none;">
 
             <a href="javascript:void(0);"
-                onclick="openPage('view.php?id=<?= $first_id ?>','🏢 Thông tin công ty')"
+                onclick="openPage('view.php?id=<?= $first_id ?>','🏢 Thông tin lữ hành')"
                 class="sub-item">
 
-                🏢 Thông tin công ty
+                🏢 Thông tin lữ hành
 
             </a>
 
@@ -517,12 +500,12 @@ $first_id = $first['agency_id'] ?? 0;
             </div>
 
         </div>
-    </div>
 
-    <iframe
-        id="page-frame"
-        style="display:none;width:100%;height:calc(100vh - 42px);border:none;">
-    </iframe>
+
+        <iframe
+            id="page-frame"
+            style="display:none;width:100%;height:calc(100vh - 42px);border:none;">
+        </iframe>
 
     </div>
 
@@ -530,10 +513,28 @@ $first_id = $first['agency_id'] ?? 0;
     <script>
         document.getElementById("updateBtn").onclick = function() {
             let menu = document.getElementById("updateMenu");
-            menu.style.display = (menu.style.display == "block") ? "none" : "block";
+            menu.style.display =
+                (menu.style.display == "block") ? "none" : "block";
+        };
+
+        document.getElementById("productBtn").onclick = function() {
+            let menu = document.getElementById("productMenu");
+            menu.style.display =
+                (menu.style.display == "block") ? "none" : "block";
         };
     </script>
     <script>
+        // Mở / đóng menu
+        document.getElementById("updateBtn").onclick = function() {
+            let menu = document.getElementById("updateMenu");
+            menu.style.display = (menu.style.display === "block") ? "none" : "block";
+        };
+
+        document.getElementById("productBtn").onclick = function() {
+            let menu = document.getElementById("productMenu");
+            menu.style.display = (menu.style.display === "block") ? "none" : "block";
+        };
+
         let openedTabs = {};
 
         function openPage(page, title) {
@@ -551,7 +552,6 @@ $first_id = $first['agency_id'] ?? 0;
 
             tab.className = "tab";
             tab.id = id;
-
             tab.innerHTML = title + '<span class="close"> ×</span>';
 
             document.getElementById("tab-bar").appendChild(tab);
@@ -566,26 +566,22 @@ $first_id = $first['agency_id'] ?? 0;
                 }
 
                 activateTab(id, page);
-
             };
 
             activateTab(id, page);
-
         }
 
         function activateTab(id, page) {
 
             document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
-
             document.getElementById(id).classList.add("active");
 
-            document.getElementById("home-content").style.display = "none";
+            // Ẩn trang chủ
+            document.querySelector(".main").style.display = "none";
 
             let frame = document.getElementById("page-frame");
-
             frame.style.display = "block";
             frame.src = page;
-
         }
 
         function closeTab(id) {
@@ -596,7 +592,7 @@ $first_id = $first['agency_id'] ?? 0;
 
             let tabs = document.querySelectorAll("#tab-bar .tab");
 
-            if (tabs.length == 1) {
+            if (tabs.length === 1) {
                 showHome();
                 return;
             }
@@ -604,7 +600,6 @@ $first_id = $first['agency_id'] ?? 0;
             let last = tabs[tabs.length - 1];
 
             activateTab(last.id, openedTabs[last.id]);
-
         }
 
         function showHome() {
@@ -612,29 +607,18 @@ $first_id = $first['agency_id'] ?? 0;
             document.getElementById("tab-bar").style.display = "none";
 
             document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
-
             document.getElementById("homeTab").classList.add("active");
 
-            document.getElementById("home-content").style.display = "block";
+            // Hiện lại trang chủ
+            document.querySelector(".main").style.display = "block";
 
             let frame = document.getElementById("page-frame");
-
             frame.style.display = "none";
             frame.src = "";
-
         }
 
         document.getElementById("homeTab").onclick = showHome;
-
-        document.getElementById("updateBtn").onclick = function() {
-
-            let menu = document.getElementById("updateMenu");
-
-            menu.style.display = (menu.style.display == "block") ? "none" : "block";
-
-        };
     </script>
-
 </body>
 
 </html>
