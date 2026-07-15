@@ -207,15 +207,11 @@ $events = mysqli_query(
             <?php if ($page < $totalPages) { ?>
 
                 <a href="?page=<?= $page+1 ?>">
-
                     Sau ›
-
                 </a>
 
                 <a href="?page=<?= $totalPages ?>">
-
                     Cuối »
-
                 </a>
 
             <?php } ?>

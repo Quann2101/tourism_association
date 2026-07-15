@@ -75,6 +75,14 @@ $totalPayments = mysqli_fetch_assoc(
     <meta charset="UTF-8">
     <title>Dashboard</title>
     <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+        }
+
         body {
             margin: 0;
             font-family: Arial;
@@ -126,9 +134,9 @@ $totalPayments = mysqli_fetch_assoc(
 
         .content {
             margin-left: 250px;
-            padding: 0;
             width: calc(100% - 250px);
-            min-height: 100vh;
+            height: 100vh;
+            overflow: hidden;
         }
 
 
@@ -207,10 +215,9 @@ $totalPayments = mysqli_fetch_assoc(
 
         }
 
-
         #main-content {
             width: 100%;
-            min-height: 100vh;
+            height: calc(100vh - 42px);
             background: #f5f7fb;
             overflow: hidden;
         }
@@ -218,17 +225,6 @@ $totalPayments = mysqli_fetch_assoc(
         #home-content {
             margin-top: 0;
             padding-top: 10px;
-        }
-
-        #main-content iframe {
-            width: 100%;
-            height: calc(100vh - 100px);
-            border: none;
-        }
-
-        #iframe-content {
-            width: 100%;
-            height: calc(100vh - 42px);
         }
 
         #page-frame {
@@ -337,11 +333,8 @@ $totalPayments = mysqli_fetch_assoc(
         </div>
 
         <div id="main-content">
-
             <div id="home-content">
-
                 <h2>Xin chào: <?php echo $_SESSION['username']; ?></h2>
-
                 <div class="stats">
 
                     <div class="stat">
@@ -378,8 +371,7 @@ $totalPayments = mysqli_fetch_assoc(
             </div>
 
             <iframe
-                id="page-frame"
-                style="display:none;width:100%;height:calc(100vh - 120px);border:none;">
+                id="page-frame">
             </iframe>
         </div>
 
