@@ -68,196 +68,356 @@ $first_id = $first['agency_id'] ?? 0;
             background: #eef2f7;
         }
 
+        /*================ SIDEBAR ================*/
+
         .sidebar {
-            width: 240px;
-            background: #6f42c1;
-            padding: 25px;
+
+            width: 270px;
             min-height: 100vh;
+
             position: fixed;
             left: 0;
             top: 0;
+
+            background: #1f4ed8;
+            color: #fff;
+
+            overflow-y: auto;
         }
 
         .logo {
-            font-size: 32px;
+
+            font-size: 28px;
             font-weight: bold;
+
             text-align: center;
-            margin-bottom: 30px;
+
+            padding: 28px 0;
+
+            border-bottom: 1px solid rgba(255, 255, 255, .15);
+
         }
 
-        .sidebar a {
+        .sidebar>a {
+
             display: block;
-            padding: 16px;
-            margin-bottom: 12px;
-            background: #fff;
-            border-radius: 18px;
+
+            padding: 18px 28px;
+
+            color: #fff;
+
             text-decoration: none;
-            color: #333;
-            text-align: center;
+
+            font-size: 18px;
+
             font-weight: 600;
+
             transition: .25s;
+
         }
 
-        .sidebar a:hover {
-            background: #6f42c1;
-            color: #fff;
+        .sidebar>a:hover {
+
+            background: rgba(255, 255, 255, .12);
+
+        }
+
+        /*================ SUB MENU ================*/
+
+        .sub-menu {
+
+            display: none;
+
+            background: rgba(255, 255, 255, .08);
+
         }
 
         .sub-item {
+
             display: block;
-            padding: 14px 20px 14px 45px !important;
-            background: #b8cbe8 !important;
-            font-size: 15px;
+
+            padding: 15px 48px !important;
+
+            color: #fff !important;
+
+            text-decoration: none;
+
+            font-size: 16px;
+
+            font-weight: 500;
+
+            background: none !important;
+
+            border-radius: 0 !important;
+
+            margin: 0 !important;
+
         }
 
         .sub-item:hover {
-            background: #6f42c1 !important;
-            color: #fff;
+
+            background: rgba(255, 255, 255, .12) !important;
+
         }
+
+        /*================ CONTENT ================*/
 
         .content {
-            flex: 1;
-            margin-left: 240px;
-            width: calc(100% - 240px);
+
+            margin-left: 270px;
+
+            width: calc(100% - 270px);
+
         }
 
+        /*================ TAB ================*/
+
         #tab-bar {
+
             display: none;
-            height: 42px;
-            background: #6f42c1;
+
+            height: 46px;
+
+            background: #1f4ed8;
+
             overflow-x: auto;
+
             white-space: nowrap;
+
         }
 
         .tab {
+
             display: inline-block;
-            padding: 10px 18px;
+
+            padding: 12px 22px;
+
             color: #fff;
+
             cursor: pointer;
+
             border-right: 1px solid rgba(255, 255, 255, .2);
+
         }
 
         .tab.active {
+
             background: #fff;
+
             color: #000;
+
         }
 
         .close {
+
             color: red;
+
             margin-left: 8px;
+
             cursor: pointer;
+
         }
 
+        /*================ MAIN ================*/
+
         .main {
-            padding: 28px;
+
+            padding: 32px;
+
         }
 
         .top-box {
+
             background: #fff;
-            padding: 24px;
-            border-radius: 18px;
+
+            border-radius: 22px;
+
+            padding: 28px;
+
             box-shadow: 0 8px 20px rgba(0, 0, 0, .08);
-            margin-bottom: 24px;
+
+            margin-bottom: 26px;
+
         }
 
         .search-group {
+
             display: flex;
-            gap: 14px;
+
+            gap: 15px;
+
             align-items: center;
+
             flex-wrap: wrap;
+
         }
 
         .search-group input {
-            width: 280px;
-            padding: 13px 15px;
+
+            width: 330px;
+
+            padding: 14px 18px;
+
             border: 1px solid #ddd;
-            border-radius: 10px;
+
+            border-radius: 12px;
+
+            font-size: 15px;
+
         }
 
+        /*================ BUTTON ================*/
+
         .btn {
-            padding: 13px 20px;
-            border-radius: 10px;
+
+            display: inline-block;
+
+            padding: 14px 22px;
+
+            border-radius: 12px;
+
             text-decoration: none;
-            font-weight: 600;
+
             color: #fff;
+
+            font-weight: 600;
+
             transition: .25s;
+
         }
 
         .btn:hover {
+
             opacity: .9;
+
         }
 
         .btn-search {
-            background: #6f42c1;
+
+            background: #0d6efd;
+
             border: none;
+
             cursor: pointer;
+
         }
 
         .btn-add {
+
             background: #28a745;
+
         }
 
         .btn-back {
+
             background: #6c757d;
+
         }
 
+        /*================ TABLE ================*/
+
         .table-box {
+
             background: #fff;
-            border-radius: 18px;
+
+            border-radius: 22px;
+
             overflow: hidden;
+
             box-shadow: 0 8px 20px rgba(0, 0, 0, .08);
+
         }
 
         table {
+
             width: 100%;
+
             border-collapse: collapse;
+
         }
 
         th {
-            background: #6f42c1;
+
+            background: #0d6efd;
+
             color: #fff;
+
             padding: 18px;
+
+            font-size: 17px;
+
             font-weight: 600;
+
         }
 
         td {
+
             padding: 18px;
+
             text-align: center;
+
             border-bottom: 1px solid #eee;
+
             vertical-align: middle;
+
         }
 
         td img {
-            width: 120px;
-            height: 80px;
+
+            width: 130px;
+
+            height: 85px;
+
             object-fit: cover;
+
             border-radius: 10px;
-            background: #fff;
+
         }
 
         .btn-view {
+
             display: inline-block;
-            padding: 10px 16px;
-            background: #0d6efd;
+
+            padding: 10px 18px;
+
+            background: #17a2b8;
+
             color: #fff;
-            border-radius: 8px;
+
+            border-radius: 10px;
+
             text-decoration: none;
+
         }
 
         .status {
+
             display: inline-block;
-            padding: 8px 18px;
+
+            padding: 9px 20px;
+
             background: #28a745;
+
             color: #fff;
+
             border-radius: 30px;
+
             font-size: 14px;
+
         }
 
+        /*================ IFRAME ================*/
+
         #page-frame {
+
             width: 100%;
-            height: calc(100vh - 42px);
+
+            height: calc(100vh - 46px);
+
             border: none;
+
             display: none;
+
         }
     </style>
 </head>
@@ -282,45 +442,36 @@ $first_id = $first['agency_id'] ?? 0;
         <div id="updateMenu" style="display:none;">
 
             <a href="javascript:void(0);"
-                onclick="openPage('edit.php?id=<?= $first_id ?>','🏢 Thông tin công ty')"
+                onclick="openPage('manager/index.php?id=<?= $first_id ?>','🏢 Thông tin công ty')"
                 class="sub-item">
-
                 🏢 Thông tin công ty
-
             </a>
 
             <a href="javascript:void(0);"
-                onclick="openPage('edit_tour.php?id=<?= $first_id ?>','🚌 Thông tin tour')"
+                onclick="openPage('tours/index.php','🚌 Quản lý tour')"
                 class="sub-item">
-
-                🚌 Thông tin tour
-
+                🚌 Quản lý tour
             </a>
 
         </div>
 
         <!-- Thông tin sản phẩm -->
-        <!-- Thông tin sản phẩm -->
         <a href="javascript:void(0);" id="productBtn">
-            🚌 Thông tin sản phẩm ▼
+            🚌 Xem thông tin ▼
         </a>
 
         <div id="productMenu" style="display:none;">
 
             <a href="javascript:void(0);"
-                onclick="openPage('view.php?id=<?= $first_id ?>','🏢 Thông tin lữ hành')"
+                onclick="openPage('manager/index.php?id=<?= $first_id ?>','🏢 Thông tin công ty')"
                 class="sub-item">
-
-                🏢 Thông tin lữ hành
-
+                🏢 Thông tin công ty
             </a>
 
             <a href="javascript:void(0);"
-                onclick="openPage('view_tour.php?id=<?= $first_id ?>','🚌 Thông tin tour')"
+                onclick="openPage('tours/list.php','🚌 Danh sách tour')"
                 class="sub-item">
-
-                🚌 Thông tin tour
-
+                🚌 Danh sách tour
             </a>
 
         </div>
@@ -358,26 +509,20 @@ $first_id = $first['agency_id'] ?? 0;
                         <button
                             class="btn btn-search"
                             type="submit">
-
                             Tìm kiếm
-
                         </button>
 
                         <a
                             href="add.php"
                             class="btn btn-add">
-
                             + Thêm
-
                         </a>
 
                         <a
                             href="edit.php?id=<?= $first_id ?>"
                             class="btn"
                             style="background:#ffc107;color:black;">
-
                             Sửa
-
                         </a>
 
                         <a
@@ -385,9 +530,7 @@ $first_id = $first['agency_id'] ?? 0;
                             class="btn"
                             style="background:#dc3545;"
                             onclick="return confirm('Bạn chắc chắn muốn xóa?')">
-
                             Xóa
-
                         </a>
 
                         <a

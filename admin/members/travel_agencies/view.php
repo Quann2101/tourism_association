@@ -1,197 +1,316 @@
 <?php
-
+session_start();
 require_once '../../../config/database.php';
 
-$id = $_GET['id'];
+$id = (int)$_GET['id'];
 
-$result = mysqli_query(
-    $conn,
-    "SELECT * FROM travel_agencies WHERE agency_id='$id'"
-);
+$sql = "
+SELECT *
+FROM travel_agencies
+WHERE agency_id='$id'
+LIMIT 1
+";
+
+$result = mysqli_query($conn, $sql);
+
+if (mysqli_num_rows($result) == 0) {
+    die("Không tìm thấy công ty.");
+}
 
 $row = mysqli_fetch_assoc($result);
+
 $success = false;
 
 if (isset($_POST['book'])) {
     $success = true;
 }
 
-?>
-<?php
+/*Danh sách tour của công ty*/
+
+$tourResult = mysqli_query($conn, "
+SELECT *
+FROM travel_tours
+WHERE agency_id='$id'
+ORDER BY departure_date ASC,tour_id DESC
+");
+
 if (!empty($row['image'])) {
     $image = "../../../" . $row['image'];
 } else {
-    if ($row['agency_name'] == "Vietravel Phú Thọ") {
+    $image = "../../../assets/images/travel_agencies/default.png";
+}
 
-        $image = "../../../assets/images/travel_agencies/vietravel.webp";
-    } elseif ($row['agency_name'] == "Saigontourist Phú Thọ") {
-
-        $image = "../../../assets/images/travel_agencies/saigontourist.jfif";
-    } elseif ($row['agency_name'] == "Hùng Vương Travel") {
-
-        $image = "../../../assets/images/travel_agencies/hungvuongtravel.png";
-    } elseif ($row['agency_name'] == "TravelViet") {
-
-        $image = "../../../assets/images/travel_agencies/travelviet.webp";
-    } else {
-
-        $image = "../../../assets/images/travel_agencies/default.png";
-    }
+if (!empty($row['map_link'])) {
+    $map = $row['map_link'];
+} else {
+    $map = "https://maps.google.com/maps?q=Phu%20Tho&output=embed";
 }
 ?>
 
 <!DOCTYPE html>
-<html>
+<html lang="vi">
 
 <head>
+
     <meta charset="UTF-8">
-    <title><?= $row['agency_name'] ?></title>
+
+    <title><?= htmlspecialchars($row['agency_name']) ?></title>
     <style>
-        body {
-            font-family: 'Segoe UI';
-            background: #f4f6f9;
+        * {
             margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        body {
+            background: #eef2f7;
+        }
+
+        .banner {
+            width: 100%;
+            height: 420px;
+            overflow: hidden;
         }
 
         .banner img {
             width: 100%;
-            height: 450px;
+            height: 100%;
             object-fit: cover;
         }
 
         .container {
-            width: 90%;
-            margin: auto;
-            margin-top: -70px;
+            max-width: 1380px;
+            margin: -70px auto 40px;
             position: relative;
+            padding: 0 25px;
         }
 
         .main-card {
-            background: white;
-            padding: 35px;
-            border-radius: 20px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, .1);
-        }
-
-        .content {
-            display: flex;
-            gap: 35px;
-            margin-top: 30px;
-        }
-
-        .left-side {
-            flex: 2;
-        }
-
-        .right-side {
-            flex: 1;
+            background: #fff;
+            border-radius: 22px;
+            padding: 38px;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, .08);
         }
 
         .title {
             display: flex;
             align-items: center;
             gap: 15px;
-            margin-bottom: 20px;
+            margin-bottom: 30px;
         }
 
         .title h1 {
-            font-size: 40px;
-            color: #28a745;
+            font-size: 38px;
+            color: #0d6efd;
+            font-weight: 700;
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 35px;
         }
 
         .section {
-            margin-top: 30px;
+            margin-bottom: 35px;
         }
 
         .section h2 {
-            margin-bottom: 15px;
+            font-size: 24px;
+            font-weight: 700;
+            color: #222;
+            margin-bottom: 18px;
         }
 
         .info-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 15px;
+            gap: 18px;
         }
 
         .item {
             background: #f8f9fa;
-            padding: 15px;
+            padding: 18px;
             border-radius: 12px;
+            font-size: 15px;
+            line-height: 1.8;
+            word-break: break-word;
+        }
+
+        iframe {
+            width: 100%;
+            height: 360px;
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .08);
         }
 
         .booking-box {
             background: #f8f9fa;
-            padding: 20px;
-            border-radius: 15px;
+            padding: 22px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+        }
+
+        .booking-box h3 {
+            color: #0d6efd;
+            margin-bottom: 18px;
+            font-size: 22px;
         }
 
         .booking-box input,
         .booking-box select {
             width: 100%;
-            padding: 12px;
-            margin-bottom: 12px;
+            padding: 12px 14px;
             border: 1px solid #ddd;
-            border-radius: 8px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            font-size: 15px;
         }
 
         .booking-btn {
             width: 100%;
-            padding: 14px;
-            border: none;
+            padding: 13px;
             background: #28a745;
-            color: white;
+            border: none;
             border-radius: 10px;
+            color: #fff;
+            font-size: 15px;
+            font-weight: 600;
             cursor: pointer;
-            font-size: 16px;
+            transition: .25s;
         }
 
         .booking-btn:hover {
-            background: #1e7e34;
+            background: #218838;
         }
 
         .success-msg {
             background: #d4edda;
+            color: #155724;
             padding: 12px;
             border-radius: 10px;
-            color: #155724;
             margin-bottom: 15px;
-            font-weight: bold;
+            font-weight: 600;
         }
 
-        iframe {
-            width: 100%;
-            height: 350px;
-            border: none;
-            border-radius: 15px;
-            margin-top: 15px;
+        /*================ DANH SÁCH TOUR ================*/
+
+        .tour-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 15px;
+            margin-top: 18px;
         }
+
+        .tour-card {
+            background: #fff;
+            border: 1px solid #ececec;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, .08);
+            transition: .25s;
+        }
+
+        .tour-card img {
+            width: 100%;
+            height: 130px;
+            object-fit: cover;
+        }
+
+        .tour-body {
+            padding: 12px;
+        }
+
+        .tour-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0d6efd;
+            line-height: 1.4;
+            margin-bottom: 8px;
+        }
+
+        .tour-info {
+            font-size: 13px;
+            line-height: 1.5;
+            margin: 4px 0;
+            color: #555;
+        }
+
+        .price {
+            font-size: 18px;
+            font-weight: 700;
+            color: #dc3545;
+            margin: 10px 0;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 20px;
+            background: #28a745;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+        /*================ QUAY LẠI ================*/
 
         .back {
             display: inline-block;
-            margin-top: 25px;
-            padding: 12px 20px;
-            background: #007bff;
-            color: white;
+            margin-top: 30px;
+            padding: 12px 22px;
+            background: #0d6efd;
+            color: #fff;
             text-decoration: none;
             border-radius: 10px;
+            font-weight: 600;
+            transition: .25s;
         }
 
-        .goog-te-banner-frame.skiptranslate {
-            display: none !important;
+        .back:hover {
+            background: #0b5ed7;
         }
 
-        body {
-            top: 0 !important;
-        }
+        /*================ RESPONSIVE ================*/
 
-        .skiptranslate {
-            display: none !important;
+        @media(max-width:1000px) {
+
+            .content {
+                grid-template-columns: 1fr;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tour-list {
+                grid-template-columns: 1fr;
+            }
+
+            .banner {
+                height: 280px;
+            }
+
+            .title h1 {
+                font-size: 30px;
+            }
+
+            .main-card {
+                padding: 25px;
+            }
+
+            iframe {
+                height: 300px;
+            }
+
         }
     </style>
+
 </head>
 
 <body>
-
     <div class="banner">
         <img src="<?= $image ?>">
     </div>
@@ -200,137 +319,184 @@ if (!empty($row['image'])) {
         <div class="main-card">
             <div class="title">
                 🚌
-                <h1><?= $row['agency_name'] ?></h1>
+                <h1><?= htmlspecialchars($row['agency_name']) ?></h1>
             </div>
 
             <div class="content">
+
                 <div class="left-side">
+
                     <div class="section">
+
                         <h2>Thông tin công ty</h2>
+
                         <div class="info-grid">
-                            <div class="item">
-                                📍 <?= $row['address'] ?>
-                            </div>
-
-                            <div class="item">
-                                📞 <?= $row['phone'] ?>
-                            </div>
-
-                            <div class="item">
-                                📧 <?= $row['email'] ?>
-                            </div>
-
-                            <div class="item">
-                                🌐 <?= $row['website'] ?>
-                            </div>
-
-                            <div class="item">
-                                👨‍💼 <?= $row['representative'] ?>
-                            </div>
-
-                            <div class="item">
-                                📄 <?= $row['license_number'] ?>
-                            </div>
-
-                            <div class="item">
-                                🧭 <?= $row['business_type'] ?>
-                            </div>
-
-                            <div class="item">
-                                📌 <?= $row['status'] ?>
-                            </div>
+                            <div class="item"><strong>📍 Địa chỉ</strong><br><?= htmlspecialchars($row['address']) ?></div>
+                            <div class="item"><strong>📞 Điện thoại</strong><br><?= htmlspecialchars($row['phone']) ?></div>
+                            <div class="item"><strong>📧 Email</strong><br><?= htmlspecialchars($row['email']) ?></div>
+                            <div class="item"><strong>🌐 Website</strong><br><?= htmlspecialchars($row['website']) ?></div>
+                            <div class="item"><strong>👨 Người đại diện</strong><br><?= htmlspecialchars($row['representative']) ?></div>
+                            <div class="item"><strong>📄 Giấy phép</strong><br><?= htmlspecialchars($row['license_number']) ?></div>
+                            <div class="item"><strong>🧭 Loại hình</strong><br><?= htmlspecialchars($row['business_type']) ?></div>
+                            <div class="item"><strong>📌 Trạng thái</strong><br><?= htmlspecialchars($row['status']) ?></div>
                         </div>
+
                     </div>
 
                     <div class="section">
-                        <h2>🌏 Tour nổi bật</h2>
-                        <div class="item">
 
-                            <?= $row['tours'] ?>
-                        </div>
-                    </div>
-
-                    <div class="section">
-                        <h2>🗺 Vị trí</h2>
-                        <?php
-
-                        if (!empty($row['map_link'])) {
-
-                            $map = $row['map_link'];
-                        } else {
-
-                            if ($row['agency_name'] == "Vietravel Phú Thọ") {
-
-                                $map = "https://maps.google.com/maps?q=Vietravel%20Phu%20Tho&output=embed";
-                            } elseif ($row['agency_name'] == "Saigontourist Phú Thọ") {
-
-                                $map = "https://maps.google.com/maps?q=Saigontourist%20Phu%20Tho&output=embed";
-                            } elseif ($row['agency_name'] == "Hùng Vương Travel") {
-
-                                $map = "https://maps.google.com/maps?q=Hung%20Vuong%20Travel&output=embed";
-                            } elseif ($row['agency_name'] == "TravelViet") {
-
-                                $map = "https://maps.google.com/maps?q=TravelViet&output=embed";
-                            } else {
-
-                                $map = "https://maps.google.com/maps?q=Phu%20Tho&output=embed";
-                            }
-                        }
-                        ?>
+                        <h2>🗺 Bản đồ</h2>
 
                         <iframe
                             src="<?= $map ?>"
-                            width="100%"
-                            height="350"
-                            style="border:0;border-radius:15px;"
                             loading="lazy">
                         </iframe>
+                    </div>
+                    <div class="section">
+
+                        <h2>🚌 Danh sách tour của công ty</h2>
+
+                        <?php if (mysqli_num_rows($tourResult) == 0) { ?>
+
+                            <div class="item">
+                                Công ty hiện chưa đăng tour nào.
+                            </div>
+
+                        <?php } else { ?>
+
+                            <div class="tour-list">
+
+                                <?php while ($tour = mysqli_fetch_assoc($tourResult)) { ?>
+
+                                    <?php
+
+                                    if (!empty($tour['image'])) {
+                                        $tourImage = "../../../" . $tour['image'];
+                                    } else {
+                                        $tourImage = "../../../assets/images/tours/default.jpg";
+                                    }
+
+                                    ?>
+
+                                    <div class="tour-card">
+                                        <img src="<?= $tourImage ?>">
+                                        <div class="tour-body">
+
+                                            <div class="tour-name">
+                                                <?= htmlspecialchars($tour['tour_name']) ?>
+                                            </div>
+
+                                            <div class="tour-info">
+                                                📍 <strong>Điểm đến:</strong><br>
+                                                <?= htmlspecialchars($tour['destination']) ?>
+                                            </div>
+
+                                            <div class="tour-info">
+                                                🚩 <strong>Khởi hành:</strong><br>
+                                                <?= htmlspecialchars($tour['departure_place']) ?>
+                                            </div>
+
+                                            <div class="tour-info">
+                                                🕒 <strong>Thời gian:</strong><br>
+                                                <?= htmlspecialchars($tour['duration']) ?>
+                                            </div>
+
+                                            <div class="tour-info">
+                                                🚌 <strong>Phương tiện:</strong><br>
+                                                <?= htmlspecialchars($tour['transport']) ?>
+                                            </div>
+
+                                            <div class="tour-info">
+                                                👥 <strong>Số khách tối đa:</strong>
+                                                <?= number_format($tour['max_people']) ?> người
+                                            </div>
+
+                                            <div class="tour-info">
+                                                📅 <strong>Ngày khởi hành:</strong>
+                                                <?= date("d/m/Y", strtotime($tour['departure_date'])) ?>
+                                            </div>
+
+                                            <div class="price">
+                                                <?= number_format($tour['price']) ?> VNĐ
+                                            </div>
+
+                                            <div class="tour-info">
+                                                <strong>Mô tả tour</strong><br>
+                                                <?= nl2br(htmlspecialchars($tour['description'])) ?>
+                                            </div>
+
+                                            <span class="status">
+                                                <?= htmlspecialchars($tour['status']) ?>
+                                            </span>
+
+                                        </div>
+                                    </div>
+                                <?php } ?>
+                            </div>
+                        <?php } ?>
                     </div>
                 </div>
 
                 <div class="right-side">
                     <div class="booking-box">
-                        <h3>🎫 Đặt tour ngay</h3>
+                        <h3>🎫 Đặt tour</h3>
                         <?php if ($success) { ?>
                             <div class="success-msg">
-
-                                ✅ Đặt tour thành công!
+                                ✅ Đặt tour thành công.
                             </div>
-                        <?php } ?>
-                        <form method="POST">
-                            <input type="date" required>
 
-                            <select>
+                        <?php } ?>
+
+                        <form method="POST">
+
+                            <input
+                                type="date"
+                                required>
+                            <select required>
+                                <option value="">Số người</option>
                                 <option>1 người</option>
                                 <option>2 người</option>
                                 <option>3 người</option>
                                 <option>4 người</option>
+                                <option>5 người</option>
+                                <option>Đoàn trên 5 người</option>
                             </select>
+
                             <button
                                 type="submit"
                                 name="book"
                                 class="booking-btn">
                                 Đặt ngay
                             </button>
+
                         </form>
+
                     </div>
                     <div class="booking-box">
-                        <h3>✨ Dịch vụ</h3>
-                        <p>🚍 Xe du lịch</p>
-                        <p>🏨 Khách sạn</p>
-                        <p>🍽 Ăn uống</p>
-                        <p>🎟 Vé tham quan</p>
-                        <p>🧭 Hướng dẫn viên</p>
+                        <h3>✨ Dịch vụ của công ty</h3>
+                        <p>🚌 Tour trong nước</p>
+                        <p>🌏 Tour quốc tế</p>
+                        <p>🏨 Đặt khách sạn</p>
+                        <p>✈ Đặt vé máy bay</p>
+                        <p>🚗 Thuê xe du lịch</p>
+                        <p>👨‍💼 Hướng dẫn viên</p>
+                        <p>📞 Hỗ trợ 24/7</p>
                     </div>
                 </div>
+
             </div>
 
-            <a href="index.php" class="back">
+            <a
+                href="index.php"
+                class="back">
+
                 ← Quay lại
+
             </a>
         </div>
     </div>
     <?php include '../../../uploads/translate.php'; ?>
+
 </body>
 
 </html>

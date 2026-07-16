@@ -200,9 +200,7 @@ $result = mysqli_query($conn, $sql);
 <body>
 
     <div class="title">
-
         🏨 Quản lý khách sạn
-
     </div>
 
     <div class="search-box">
