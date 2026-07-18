@@ -250,7 +250,7 @@ $result = mysqli_query($conn, $sql);
     <div class="sidebar">
         <h2>HỘI VIÊN</h2>
 
-        <a href="javascript:void(0)" onclick="showHome()">
+        <a href="/tourism_association/index.php">
             🏠 Trang chủ
         </a>
 
@@ -576,4 +576,5 @@ $result = mysqli_query($conn, $sql);
             }
         </script>
 </body>
+
 </html>

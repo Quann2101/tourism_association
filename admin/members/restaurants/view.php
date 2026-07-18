@@ -458,7 +458,7 @@ ORDER BY menu_id DESC
 
                                     <span>
 
-                                        <?= htmlspecialchars($menu['food_name']) ?>
+                                        <?= htmlspecialchars($menu['dish_name']) ?>
 
                                     </span>
 
